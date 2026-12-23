@@ -1600,7 +1600,8 @@ public class MapControl : MonoBehaviour
             }
             catch (Exception exception)
             {
-                DevSetSaveStatus("Checkpoint capture failed: " + exception.GetType().Name);
+                Debug.LogException(exception);
+                DevSetSaveStatus("Checkpoint capture failed: " + exception.Message);
                 return;
             }
             if (devCurrentSave != null)
@@ -1763,7 +1764,21 @@ public class MapControl : MonoBehaviour
     {
         using (MemoryStream stream = new MemoryStream())
         {
-            new BinaryFormatter().Serialize(stream, snapshot);
+            GameObject fadePane = null;
+            if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
+            {
+                fadePane = snapshot.ScriptEvent.Effect.Fade.PaneObj;
+                snapshot.ScriptEvent.Effect.Fade.PaneObj = null;
+            }
+            try
+            {
+                new BinaryFormatter().Serialize(stream, snapshot);
+            }
+            finally
+            {
+                if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
+                    snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
+            }
             return stream.ToArray();
         }
     }
@@ -1780,6 +1795,10 @@ public class MapControl : MonoBehaviour
     {
         if (snapshot == null || m_cpEventSubControl == null) return;
         m_cpEventSubControl.m_localData = snapshot.LocalData;
+        GameObject fadePane = m_cpEventSubControl.m_ScriptEvent != null && m_cpEventSubControl.m_ScriptEvent.Effect != null
+            ? m_cpEventSubControl.m_ScriptEvent.Effect.Fade.PaneObj : null;
+        if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
+            snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
         m_cpEventSubControl.m_ScriptEvent = snapshot.ScriptEvent;
         m_cpEventSubControl.m_CpEventMessageData = snapshot.MessageData;
         if (m_cpEventControl != null) m_cpEventControl.PCounter = snapshot.EventCounter;
