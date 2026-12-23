@@ -36,8 +36,6 @@ public class GameBackupData
 
     public byte[] Chapter;
 
-    public DevRuntimeCheckpoint DevRuntime;
-
     public GameBackupData()
     {
         flag = 0;

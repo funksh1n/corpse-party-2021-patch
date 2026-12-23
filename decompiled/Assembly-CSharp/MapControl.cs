@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Runtime.Serialization.Formatters.Binary;
 using CpClass;
 using CpDefine;
 using GameCommon;
@@ -36,6 +38,10 @@ public class MapControl : MonoBehaviour
     private static bool devRunHeld;
 
     private DevRuntimeCheckpoint devPendingRuntime;
+
+    private const string DevCurrentRuntimeFile = "CPDEV_CURRENT.runtime.bin";
+
+    private const string DevPreviousRuntimeFile = "CPDEV_PREVIOUS.runtime.bin";
 
     public enum PHASE
     {
@@ -633,6 +639,8 @@ public class MapControl : MonoBehaviour
                 {
                     DevRestoreRuntimeCheckpoint(devPendingRuntime);
                     devPendingRuntime = null;
+                    m_bLoadFlag = false;
+                    MapChangeButtonReTouchFlag = 0;
                     break;
                 }
                 if (m_bEventMapChange && !m_bLoadFlag)
@@ -1549,7 +1557,14 @@ public class MapControl : MonoBehaviour
     {
         devSaveOverlayText = overlayText;
         devSaveOverlayObject = overlayObject;
-        DevSaveHotkeys();
+        try
+        {
+            DevSaveHotkeys();
+        }
+        catch (Exception exception)
+        {
+            DevSetSaveStatus("Dev checkpoint error: " + exception.GetType().Name);
+        }
         DevUpdateSaveOverlay();
     }
 
@@ -1575,16 +1590,50 @@ public class MapControl : MonoBehaviour
                 DevSetSaveStatus("Save unavailable during initialization");
                 return;
             }
+            DevRuntimeCheckpoint runtime;
+            byte[] runtimeBytes;
+            try
+            {
+                runtime = DevCaptureRuntimeCheckpoint();
+                runtimeBytes = DevSerializeRuntime(runtime);
+            }
+            catch (Exception exception)
+            {
+                DevSetSaveStatus("Checkpoint capture failed: " + exception.GetType().Name);
+                return;
+            }
             if (devCurrentSave != null)
             {
                 GlobalVariable.backUpDataFunction.Copy_GameData(devCurrentSave, ref devPreviousSave);
+                try
+                {
+                    string currentRuntimePath = DevRuntimePath(DevCurrentRuntimeFile);
+                    string previousRuntimePath = DevRuntimePath(DevPreviousRuntimeFile);
+                    if (File.Exists(currentRuntimePath))
+                    {
+                        File.WriteAllBytes(previousRuntimePath, File.ReadAllBytes(currentRuntimePath));
+                    }
+                }
+                catch (Exception exception)
+                {
+                    DevSetSaveStatus("Previous runtime save failed: " + exception.GetType().Name);
+                    return;
+                }
             }
             ExChangeBackupdata();
             GlobalVariable.m_GameBackupData.flag = 748;
-            GlobalVariable.m_GameBackupData.DevRuntime = DevCaptureRuntimeCheckpoint();
             GlobalVariable.backUpDataFunction.Copy_GameData(GlobalVariable.m_GameBackupData, ref devCurrentSave);
             GlobalVariable.backUpDataFunction.Input_GameData(devCurrentSave);
             GlobalVariable.backUpDataFunction.Save_GameData(DevCurrentSaveFile);
+            try
+            {
+                File.WriteAllBytes(DevRuntimePath(DevCurrentRuntimeFile), runtimeBytes);
+            }
+            catch (Exception exception)
+            {
+                DevSetSaveStatus("Base saved; runtime snapshot failed: " + exception.GetType().Name);
+                return;
+            }
             if (devPreviousSave != null)
             {
                 GlobalVariable.backUpDataFunction.Input_GameData(devPreviousSave);
@@ -1594,11 +1643,11 @@ public class MapControl : MonoBehaviour
         }
         if (loadCurrentPressed)
         {
-            DevLoadSave(devCurrentSave, "Loading current checkpoint");
+            DevLoadSave(devCurrentSave, DevCurrentRuntimeFile, "Loading current checkpoint");
         }
         if (loadPreviousPressed)
         {
-            DevLoadSave(devPreviousSave, "Loading previous checkpoint");
+            DevLoadSave(devPreviousSave, DevPreviousRuntimeFile, "Loading previous checkpoint");
         }
     }
 
@@ -1647,18 +1696,50 @@ public class MapControl : MonoBehaviour
         devFeedbackUntil = Time.unscaledTime + 3f;
     }
 
-    private void DevLoadSave(GameBackupData save, string status)
+    private void DevLoadSave(GameBackupData save, string runtimeFile, string status)
     {
         if (save == null || GlobalVariable.backUpDataFunction == null)
         {
             DevSetSaveStatus("No checkpoint captured for that key yet");
             return;
         }
+        DevRuntimeCheckpoint runtime;
+        try
+        {
+            runtime = DevDeserializeRuntime(File.ReadAllBytes(DevRuntimePath(runtimeFile)));
+        }
+        catch (Exception exception)
+        {
+            DevSetSaveStatus("Runtime checkpoint unavailable: " + exception.GetType().Name);
+            return;
+        }
         GlobalVariable.backUpDataFunction.Copy_GameData(save, ref GlobalVariable.m_GameBackupData);
-        devPendingRuntime = save.DevRuntime;
+        devPendingRuntime = runtime;
         NowMyPhase = PHASE._BACKUP_LOAD;
         NextMyPhase = PHASE._BACKUP_LOAD;
         DevSetSaveStatus(status);
+    }
+
+    private static string DevRuntimePath(string fileName)
+    {
+        return Path.Combine(Application.persistentDataPath, fileName);
+    }
+
+    private static byte[] DevSerializeRuntime(DevRuntimeCheckpoint snapshot)
+    {
+        using (MemoryStream stream = new MemoryStream())
+        {
+            new BinaryFormatter().Serialize(stream, snapshot);
+            return stream.ToArray();
+        }
+    }
+
+    private static DevRuntimeCheckpoint DevDeserializeRuntime(byte[] bytes)
+    {
+        using (MemoryStream stream = new MemoryStream(bytes))
+        {
+            return (DevRuntimeCheckpoint)new BinaryFormatter().Deserialize(stream);
+        }
     }
 
     private void DevRestoreRuntimeCheckpoint(DevRuntimeCheckpoint snapshot)
@@ -1698,6 +1779,16 @@ public class MapControl : MonoBehaviour
         {
             GlobalVariable.backUpDataFunction.Load_GameData(DevPreviousSaveFile);
             GlobalVariable.backUpDataFunction.Output_GameData(ref devPreviousSave);
+        }
+        if (devCurrentSave != null && File.Exists(DevRuntimePath(DevCurrentRuntimeFile)))
+        {
+            try { DevDeserializeRuntime(File.ReadAllBytes(DevRuntimePath(DevCurrentRuntimeFile))); }
+            catch { devCurrentSave = null; }
+        }
+        if (devPreviousSave != null && File.Exists(DevRuntimePath(DevPreviousRuntimeFile)))
+        {
+            try { DevDeserializeRuntime(File.ReadAllBytes(DevRuntimePath(DevPreviousRuntimeFile))); }
+            catch { devPreviousSave = null; }
         }
         if (devCurrentSave != null)
         {
