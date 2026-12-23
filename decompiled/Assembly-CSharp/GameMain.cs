@@ -272,12 +272,43 @@ public class GameMain : MonoBehaviour
         GlobalVariable.m_TransitionCTRL.FadeIdringBlack();
         GlobalVariable.CIRCLE_ENTER = false;
         myInputJoystick = PadInputCTRL.inputJoystick[0];
-        m_NowPhase = 0;
-        m_OldPhase = PHASE._INIT;
+        bool devQuickStart = TryLoadDevCheckpointAtStartup();
+        m_NowPhase = devQuickStart ? 12100 : 0;
+        m_OldPhase = devQuickStart ? PHASE._STAGE_MAP : PHASE._INIT;
         ReturnPhase = PHASE._DEBUG_BOOT_MENU;
         m_TextProObj.SetActive(value: false);
         init_flag = 1;
         MyDebugLog.Log_ColorType("GameMain\u3000end ", 0);
+    }
+
+    private bool TryLoadDevCheckpointAtStartup()
+    {
+        bool quickStartRequested = false;
+        string[] arguments = Environment.GetCommandLineArgs();
+        for (int i = 0; i < arguments.Length; i++)
+        {
+            if (string.Equals(arguments[i], "-devquickstart", StringComparison.OrdinalIgnoreCase))
+            {
+                quickStartRequested = true;
+                break;
+            }
+        }
+        if (!quickStartRequested || backUpDataFunction.Check_Game("CPDEV_CURRENT") != 2)
+        {
+            return false;
+        }
+        backUpDataFunction.Load_GameData("CPDEV_CURRENT");
+        backUpDataFunction.Output_GameData(ref m_GameBackupData);
+        if (m_GameBackupData == null || m_GameBackupData.flag != 748)
+        {
+            return false;
+        }
+        GlobalVariable.m_GameBackupData = m_GameBackupData;
+        GlobalVariable.CapterNumber = m_GameBackupData.cHAPTER_DATA.lCapNumber;
+        GlobalVariable.m_backUpDataLoadFlag = 1;
+        GlobalVariable.m_ScreenshotCTRL.SetTextureData(m_GameBackupData.Chapter, m_GameBackupData.ChapterLength);
+        GlobalVariable.m_ScreenshotCTRL.SetTexture();
+        return true;
     }
 
     private void Start()

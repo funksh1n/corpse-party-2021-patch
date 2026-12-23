@@ -14,6 +14,16 @@ The game assembly now includes live developer savepoints while a chapter is runn
 
 F5 writes two separate checkpoint files (`CPDEV_CURRENT.bin` and `CPDEV_PREVIOUS.bin`) through the game's save system. They are separate from the normal numbered slots, survive closing and reopening the game, and load automatically into the developer checkpoint controls when you enter a chapter. F5–F7 only work while the controls are enabled with F9 and visible. F9 always works, so it can re-enable the controls after they are hidden. Each key press shows a short status message. Capture with F5, then test and press F6/F7 to return without restarting. F6/F7 use the game's map backup-load path to refresh the running map.
 
+## Skip logos and boot into the current checkpoint
+
+To skip the logo and title screens and start the current developer checkpoint directly, set Steam's launch option to:
+
+```text
+-devquickstart
+```
+
+In Steam, open Corpse Party's **Properties → General → Launch Options** and enter that option. The game still performs its required initialization and loads the chapter, but bypasses the logo and title phases. It falls back to the normal startup if no valid `CPDEV_CURRENT` checkpoint exists. Remove the launch option to return to normal startup.
+
 `dev-savepoints.ps1` keeps named copies of the game's serialized save files outside the game's normal save slots. The game writes saves under `%APPDATA%\CorpseParty`; this helper stores checkpoints in `dev-savepoints\` beside the game executable.
 
 ## Capture a checkpoint
