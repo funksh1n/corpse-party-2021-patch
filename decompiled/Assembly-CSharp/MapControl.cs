@@ -2,10 +2,39 @@ using System;
 using CpClass;
 using CpDefine;
 using GameCommon;
+using TMPro;
 using UnityEngine;
 
 public class MapControl : MonoBehaviour
 {
+    private static GameBackupData devCurrentSave;
+
+    private static GameBackupData devPreviousSave;
+
+    private static bool devShowSaveControls = true;
+
+    private static string devSaveStatus = "No dev save yet";
+
+    private const string DevCurrentSaveFile = "CPDEV_CURRENT";
+
+    private const string DevPreviousSaveFile = "CPDEV_PREVIOUS";
+
+    private static GameObject devSaveOverlayObject;
+
+    private static TextMeshPro devSaveOverlayText;
+
+    private static float devFeedbackUntil;
+
+    private static bool devCaptureHeld;
+
+    private static bool devLoadCurrentHeld;
+
+    private static bool devF9Held;
+
+    private static bool devLoadPreviousHeld;
+
+    private static bool devRunHeld;
+
     public enum PHASE
     {
         _INIT,
@@ -242,6 +271,7 @@ public class MapControl : MonoBehaviour
         GlobalVariable.SpeedUpLevel = 0;
         Falset_MAP_RESTART_flag = 0;
         message_skip_flag = 0;
+        DevLoadPersistentSaves();
     }
 
     public int MyUpdate()
@@ -692,9 +722,10 @@ public class MapControl : MonoBehaviour
                         if (num11 != 0 || num12 != 1)
                         {
                             m_cpEventSubControl.StepMove(eCharaDirection.DIRECTION_UP, eCharaStep.CHARASTEP_SLOW, IsDirection: true, (eMapChipAttr)num12);
+                            DevApplyRunSpeedToStep();
                             m_cpEventSubControl.Event(EventCommandMap.EVENT_MOVE_ONE);
                             NextMyPhase = PHASE._INPUT_MOVE;
-                            m_lPhaseCount = 11;
+                            m_lPhaseCount = devRunHeld ? 5 : 11;
                             MapChangeButtonReTouchType = 16;
                         }
                         else if (m_cpEventSubControl.m_localData.m_lCharaDirection != 1)
@@ -731,9 +762,10 @@ public class MapControl : MonoBehaviour
                         if (num11 != 0 || num15 != 1)
                         {
                             m_cpEventSubControl.StepMove(eCharaDirection.DIRECTION_RIGHT, eCharaStep.CHARASTEP_SLOW, IsDirection: true, (eMapChipAttr)num15);
+                            DevApplyRunSpeedToStep();
                             m_cpEventSubControl.Event(EventCommandMap.EVENT_MOVE_ONE);
                             NextMyPhase = PHASE._INPUT_MOVE;
-                            m_lPhaseCount = 11;
+                            m_lPhaseCount = devRunHeld ? 5 : 11;
                             MapChangeButtonReTouchType = 19;
                         }
                         else if (m_cpEventSubControl.m_localData.m_lCharaDirection != 3)
@@ -770,9 +802,10 @@ public class MapControl : MonoBehaviour
                         if (num11 != 0 || num18 != 1)
                         {
                             m_cpEventSubControl.StepMove(eCharaDirection.DIRECTION_DOWN, eCharaStep.CHARASTEP_SLOW, IsDirection: true, (eMapChipAttr)num18);
+                            DevApplyRunSpeedToStep();
                             m_cpEventSubControl.Event(EventCommandMap.EVENT_MOVE_ONE);
                             NextMyPhase = PHASE._INPUT_MOVE;
-                            m_lPhaseCount = 11;
+                            m_lPhaseCount = devRunHeld ? 5 : 11;
                             MapChangeButtonReTouchType = 17;
                         }
                         else if (m_cpEventSubControl.m_localData.m_lCharaDirection != 2)
@@ -809,9 +842,10 @@ public class MapControl : MonoBehaviour
                         if (num11 != 0 || num21 != 1)
                         {
                             m_cpEventSubControl.StepMove(eCharaDirection.DIRECTION_LEFT, eCharaStep.CHARASTEP_SLOW, IsDirection: true, (eMapChipAttr)num21);
+                            DevApplyRunSpeedToStep();
                             m_cpEventSubControl.Event(EventCommandMap.EVENT_MOVE_ONE);
                             NextMyPhase = PHASE._INPUT_MOVE;
-                            m_lPhaseCount = 11;
+                            m_lPhaseCount = devRunHeld ? 5 : 11;
                             MapChangeButtonReTouchType = 18;
                         }
                         else if (m_cpEventSubControl.m_localData.m_lCharaDirection != 4)
@@ -1501,6 +1535,142 @@ public class MapControl : MonoBehaviour
         EventFunction();
         NowMyPhase = NextMyPhase;
         return result;
+    }
+
+    public void DevUpdateTools(TextMeshPro overlayText, GameObject overlayObject)
+    {
+        devSaveOverlayText = overlayText;
+        devSaveOverlayObject = overlayObject;
+        DevSaveHotkeys();
+        DevUpdateSaveOverlay();
+    }
+
+    private void DevSaveHotkeys()
+    {
+        if (DevKeyPressed(KeyCode.F9, ref devF9Held))
+        {
+            devShowSaveControls = !devShowSaveControls;
+            DevSetSaveStatus(devShowSaveControls ? "Controls shown" : "Controls hidden");
+        }
+        bool capturePressed = DevKeyPressed(KeyCode.F5, ref devCaptureHeld);
+        bool loadCurrentPressed = DevKeyPressed(KeyCode.F6, ref devLoadCurrentHeld);
+        bool loadPreviousPressed = DevKeyPressed(KeyCode.F7, ref devLoadPreviousHeld);
+        devRunHeld = devShowSaveControls && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
+        if (!devShowSaveControls)
+        {
+            return;
+        }
+        if (capturePressed)
+        {
+            if (GlobalVariable.m_GameBackupData == null || GlobalVariable.backUpDataFunction == null)
+            {
+                DevSetSaveStatus("Save unavailable during initialization");
+                return;
+            }
+            if (devCurrentSave != null)
+            {
+                GlobalVariable.backUpDataFunction.Copy_GameData(devCurrentSave, ref devPreviousSave);
+            }
+            ExChangeBackupdata();
+            GlobalVariable.m_GameBackupData.flag = 748;
+            GlobalVariable.backUpDataFunction.Copy_GameData(GlobalVariable.m_GameBackupData, ref devCurrentSave);
+            GlobalVariable.backUpDataFunction.Input_GameData(devCurrentSave);
+            GlobalVariable.backUpDataFunction.Save_GameData(DevCurrentSaveFile);
+            if (devPreviousSave != null)
+            {
+                GlobalVariable.backUpDataFunction.Input_GameData(devPreviousSave);
+                GlobalVariable.backUpDataFunction.Save_GameData(DevPreviousSaveFile);
+            }
+            DevSetSaveStatus("Checkpoint saved: current state");
+        }
+        if (loadCurrentPressed)
+        {
+            DevLoadSave(devCurrentSave, "Loading current checkpoint");
+        }
+        if (loadPreviousPressed)
+        {
+            DevLoadSave(devPreviousSave, "Loading previous checkpoint");
+        }
+    }
+
+    private static bool DevKeyPressed(KeyCode key, ref bool wasHeld)
+    {
+        bool isHeld = Input.GetKey(key);
+        bool pressed = isHeld && !wasHeld;
+        wasHeld = isHeld;
+        return pressed;
+    }
+
+    private void DevApplyRunSpeedToStep()
+    {
+        if (devRunHeld)
+        {
+            m_cpEventSubControl.m_MapTranslateOneFrame *= 2f;
+        }
+    }
+
+    private static void DevSetSaveStatus(string status)
+    {
+        devSaveStatus = status;
+        devFeedbackUntil = Time.unscaledTime + 3f;
+    }
+
+    private void DevLoadSave(GameBackupData save, string status)
+    {
+        if (save == null || GlobalVariable.backUpDataFunction == null)
+        {
+            DevSetSaveStatus("No checkpoint captured for that key yet");
+            return;
+        }
+        GlobalVariable.backUpDataFunction.Copy_GameData(save, ref GlobalVariable.m_GameBackupData);
+        NowMyPhase = PHASE._BACKUP_LOAD;
+        NextMyPhase = PHASE._BACKUP_LOAD;
+        DevSetSaveStatus(status);
+    }
+
+    private void DevLoadPersistentSaves()
+    {
+        if (GlobalVariable.backUpDataFunction == null)
+        {
+            return;
+        }
+        if (GlobalVariable.backUpDataFunction.Check_Game(DevCurrentSaveFile) == 2)
+        {
+            GlobalVariable.backUpDataFunction.Load_GameData(DevCurrentSaveFile);
+            GlobalVariable.backUpDataFunction.Output_GameData(ref devCurrentSave);
+        }
+        if (GlobalVariable.backUpDataFunction.Check_Game(DevPreviousSaveFile) == 2)
+        {
+            GlobalVariable.backUpDataFunction.Load_GameData(DevPreviousSaveFile);
+            GlobalVariable.backUpDataFunction.Output_GameData(ref devPreviousSave);
+        }
+        if (devCurrentSave != null)
+        {
+            DevSetSaveStatus(devPreviousSave == null ? "Current checkpoint restored from disk" : "Both checkpoints restored from disk");
+        }
+    }
+
+    private void DevUpdateSaveOverlay()
+    {
+        bool showFeedback = Time.unscaledTime < devFeedbackUntil;
+        bool showOverlay = devShowSaveControls || showFeedback;
+        if (devSaveOverlayObject == null || devSaveOverlayText == null)
+        {
+            return;
+        }
+        devSaveOverlayObject.SetActive(showOverlay);
+        if (!showOverlay)
+        {
+            return;
+        }
+        if (devShowSaveControls)
+        {
+            devSaveOverlayText.SetText("Developer Savepoints (enabled)\nF5  Capture current state (shifts current to previous)\nF6  Load current save     F7  Load previous save\nHold Shift to run   |   F9 hide/show and disable\n" + (showFeedback ? devSaveStatus : "Ready"));
+        }
+        else if (showFeedback)
+        {
+            devSaveOverlayText.SetText(devSaveStatus);
+        }
     }
 
     private int EventCk()
