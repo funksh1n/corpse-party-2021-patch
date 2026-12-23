@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Runtime.Serialization;
 using CpClass;
 using CpDefine;
 using GameCommon;
@@ -1772,7 +1773,7 @@ public class MapControl : MonoBehaviour
             }
             try
             {
-                new BinaryFormatter().Serialize(stream, snapshot);
+                DevCreateRuntimeFormatter().Serialize(stream, snapshot);
             }
             finally
             {
@@ -1787,7 +1788,32 @@ public class MapControl : MonoBehaviour
     {
         using (MemoryStream stream = new MemoryStream(bytes))
         {
-            return (DevRuntimeCheckpoint)new BinaryFormatter().Deserialize(stream);
+            return (DevRuntimeCheckpoint)DevCreateRuntimeFormatter().Deserialize(stream);
+        }
+    }
+
+    private static BinaryFormatter DevCreateRuntimeFormatter()
+    {
+        BinaryFormatter formatter = new BinaryFormatter();
+        SurrogateSelector selector = new SurrogateSelector();
+        selector.AddSurrogate(typeof(Vector3), new StreamingContext(StreamingContextStates.All), new DevVector3SerializationSurrogate());
+        formatter.SurrogateSelector = selector;
+        return formatter;
+    }
+
+    private sealed class DevVector3SerializationSurrogate : ISerializationSurrogate
+    {
+        public void GetObjectData(object obj, SerializationInfo info, StreamingContext context)
+        {
+            Vector3 value = (Vector3)obj;
+            info.AddValue("x", value.x);
+            info.AddValue("y", value.y);
+            info.AddValue("z", value.z);
+        }
+
+        public object SetObjectData(object obj, SerializationInfo info, StreamingContext context, ISurrogateSelector selector)
+        {
+            return new Vector3(info.GetSingle("x"), info.GetSingle("y"), info.GetSingle("z"));
         }
     }
 
