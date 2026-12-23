@@ -1563,7 +1563,8 @@ public class MapControl : MonoBehaviour
         }
         catch (Exception exception)
         {
-            DevSetSaveStatus("Dev checkpoint error: " + exception.GetType().Name);
+            Debug.LogException(exception);
+            DevSetSaveStatus("Dev checkpoint error: " + exception.Message);
         }
         DevUpdateSaveOverlay();
     }
@@ -1609,9 +1610,10 @@ public class MapControl : MonoBehaviour
                 {
                     string currentRuntimePath = DevRuntimePath(DevCurrentRuntimeFile);
                     string previousRuntimePath = DevRuntimePath(DevPreviousRuntimeFile);
-                    if (File.Exists(currentRuntimePath))
+                    byte[] previousBytes = DevTryReadRuntimeFile(currentRuntimePath);
+                    if (previousBytes != null)
                     {
-                        File.WriteAllBytes(previousRuntimePath, File.ReadAllBytes(currentRuntimePath));
+                        DevWriteRuntimeFile(previousRuntimePath, previousBytes);
                     }
                 }
                 catch (Exception exception)
@@ -1627,7 +1629,7 @@ public class MapControl : MonoBehaviour
             GlobalVariable.backUpDataFunction.Save_GameData(DevCurrentSaveFile);
             try
             {
-                File.WriteAllBytes(DevRuntimePath(DevCurrentRuntimeFile), runtimeBytes);
+                DevWriteRuntimeFile(DevRuntimePath(DevCurrentRuntimeFile), runtimeBytes);
             }
             catch (Exception exception)
             {
@@ -1706,7 +1708,7 @@ public class MapControl : MonoBehaviour
         DevRuntimeCheckpoint runtime;
         try
         {
-            runtime = DevDeserializeRuntime(File.ReadAllBytes(DevRuntimePath(runtimeFile)));
+            runtime = DevDeserializeRuntime(DevReadRuntimeFile(DevRuntimePath(runtimeFile)));
         }
         catch (Exception exception)
         {
@@ -1722,7 +1724,39 @@ public class MapControl : MonoBehaviour
 
     private static string DevRuntimePath(string fileName)
     {
-        return Path.Combine(Application.persistentDataPath, fileName);
+        return Application.persistentDataPath + Path.DirectorySeparatorChar + fileName;
+    }
+
+    private static byte[] DevTryReadRuntimeFile(string path)
+    {
+        try { return DevReadRuntimeFile(path); }
+        catch (FileNotFoundException) { return null; }
+        catch (DirectoryNotFoundException) { return null; }
+    }
+
+    private static byte[] DevReadRuntimeFile(string path)
+    {
+        using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            byte[] data = new byte[checked((int)stream.Length)];
+            int offset = 0;
+            while (offset < data.Length)
+            {
+                int read = stream.Read(data, offset, data.Length - offset);
+                if (read <= 0) throw new EndOfStreamException();
+                offset += read;
+            }
+            return data;
+        }
+    }
+
+    private static void DevWriteRuntimeFile(string path, byte[] data)
+    {
+        using (FileStream stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
+        {
+            stream.Write(data, 0, data.Length);
+            stream.Flush();
+        }
     }
 
     private static byte[] DevSerializeRuntime(DevRuntimeCheckpoint snapshot)
@@ -1780,14 +1814,14 @@ public class MapControl : MonoBehaviour
             GlobalVariable.backUpDataFunction.Load_GameData(DevPreviousSaveFile);
             GlobalVariable.backUpDataFunction.Output_GameData(ref devPreviousSave);
         }
-        if (devCurrentSave != null && File.Exists(DevRuntimePath(DevCurrentRuntimeFile)))
+        if (devCurrentSave != null)
         {
-            try { DevDeserializeRuntime(File.ReadAllBytes(DevRuntimePath(DevCurrentRuntimeFile))); }
+            try { DevDeserializeRuntime(DevReadRuntimeFile(DevRuntimePath(DevCurrentRuntimeFile))); }
             catch { devCurrentSave = null; }
         }
-        if (devPreviousSave != null && File.Exists(DevRuntimePath(DevPreviousRuntimeFile)))
+        if (devPreviousSave != null)
         {
-            try { DevDeserializeRuntime(File.ReadAllBytes(DevRuntimePath(DevPreviousRuntimeFile))); }
+            try { DevDeserializeRuntime(DevReadRuntimeFile(DevRuntimePath(DevPreviousRuntimeFile))); }
             catch { devPreviousSave = null; }
         }
         if (devCurrentSave != null)
