@@ -35,6 +35,8 @@ public class MapControl : MonoBehaviour
 
     private static bool devRunHeld;
 
+    private DevRuntimeCheckpoint devPendingRuntime;
+
     public enum PHASE
     {
         _INIT,
@@ -627,6 +629,12 @@ public class MapControl : MonoBehaviour
             case PHASE._MAP_RESTART:
                 Falset_MAP_RESTART_flag = 1;
                 MyDebugLog.Log_Time("MapControl PHASE._MAP_RESTART", 5);
+                if (devPendingRuntime != null)
+                {
+                    DevRestoreRuntimeCheckpoint(devPendingRuntime);
+                    devPendingRuntime = null;
+                    break;
+                }
                 if (m_bEventMapChange && !m_bLoadFlag)
                 {
                     EventInFunction();
@@ -1567,17 +1575,13 @@ public class MapControl : MonoBehaviour
                 DevSetSaveStatus("Save unavailable during initialization");
                 return;
             }
-            if (!DevCanCaptureCheckpoint())
-            {
-                DevSetSaveStatus("F5 works at idle map control only; checkpoint unchanged");
-                return;
-            }
             if (devCurrentSave != null)
             {
                 GlobalVariable.backUpDataFunction.Copy_GameData(devCurrentSave, ref devPreviousSave);
             }
             ExChangeBackupdata();
             GlobalVariable.m_GameBackupData.flag = 748;
+            GlobalVariable.m_GameBackupData.DevRuntime = DevCaptureRuntimeCheckpoint();
             GlobalVariable.backUpDataFunction.Copy_GameData(GlobalVariable.m_GameBackupData, ref devCurrentSave);
             GlobalVariable.backUpDataFunction.Input_GameData(devCurrentSave);
             GlobalVariable.backUpDataFunction.Save_GameData(DevCurrentSaveFile);
@@ -1614,15 +1618,27 @@ public class MapControl : MonoBehaviour
         }
     }
 
-    private bool DevCanCaptureCheckpoint()
+    private DevRuntimeCheckpoint DevCaptureRuntimeCheckpoint()
     {
-        return NowMyPhase == PHASE._KEY_INPUT
-            && m_cpEventSubControl != null
-            && !m_cpEventSubControl.m_ScriptEvent.bStaff
-            && !m_cpEventSubControl.m_ScriptEvent.bButtonWait
-            && !m_cpEventSubControl.m_ScriptEvent.bToTitle
-            && !m_cpEventSubControl.m_OpenMesList.bFlag
-            && (m_CpEventPicturePaintControl == null || m_CpEventPicturePaintControl.EventObj == null);
+        DevRuntimeCheckpoint snapshot = new DevRuntimeCheckpoint();
+        if (m_cpEventSubControl == null) return snapshot;
+        snapshot.LocalData = m_cpEventSubControl.m_localData;
+        snapshot.ScriptEvent = m_cpEventSubControl.m_ScriptEvent;
+        snapshot.MessageData = m_cpEventSubControl.m_CpEventMessageData;
+        snapshot.TalkControl = m_cpEventSubControl.m_TalkWindowControl != null ? m_cpEventSubControl.m_TalkWindowControl.m_Control : null;
+        snapshot.EventCounter = m_cpEventControl != null ? m_cpEventControl.PCounter : 0;
+        snapshot.OldEventCounter = m_cpOldEventControl != null ? m_cpOldEventControl.PCounter : 0;
+        snapshot.Phase = (int)NowMyPhase;
+        snapshot.NextPhase = (int)NextMyPhase;
+        snapshot.PhaseCount = m_lPhaseCount;
+        snapshot.MessageWindowPaintFlag = MessageWindowPaintFlag;
+        if (m_CpEventPicturePaintControl != null && m_CpEventPicturePaintControl.EventObj != null)
+        {
+            string activeName = m_CpEventPicturePaintControl.EventObj.name.Replace(" (Clone)", string.Empty);
+            for (int i = 0; i < m_CpEventPicturePaintControl.eventgraphiclist_txt.cpEventPictureData.Count; i++)
+                if (m_CpEventPicturePaintControl.eventgraphiclist_txt.cpEventPictureData[i].Name == activeName) { snapshot.EventPictureIndex = i; break; }
+        }
+        return snapshot;
     }
 
     private static void DevSetSaveStatus(string status)
@@ -1639,9 +1655,32 @@ public class MapControl : MonoBehaviour
             return;
         }
         GlobalVariable.backUpDataFunction.Copy_GameData(save, ref GlobalVariable.m_GameBackupData);
+        devPendingRuntime = save.DevRuntime;
         NowMyPhase = PHASE._BACKUP_LOAD;
         NextMyPhase = PHASE._BACKUP_LOAD;
         DevSetSaveStatus(status);
+    }
+
+    private void DevRestoreRuntimeCheckpoint(DevRuntimeCheckpoint snapshot)
+    {
+        if (snapshot == null || m_cpEventSubControl == null) return;
+        m_cpEventSubControl.m_localData = snapshot.LocalData;
+        m_cpEventSubControl.m_ScriptEvent = snapshot.ScriptEvent;
+        m_cpEventSubControl.m_CpEventMessageData = snapshot.MessageData;
+        if (m_cpEventControl != null) m_cpEventControl.PCounter = snapshot.EventCounter;
+        if (m_cpOldEventControl != null) m_cpOldEventControl.PCounter = snapshot.OldEventCounter;
+        if (m_cpEventSubControl.m_TalkWindowControl != null && snapshot.TalkControl != null)
+        {
+            m_cpEventSubControl.m_TalkWindowControl.m_Control = snapshot.TalkControl;
+            m_cpEventSubControl.m_TalkWindowControl.DevRestoreCheckpointDisplay();
+        }
+        if (snapshot.EventPictureIndex >= 0 && m_CpEventPicturePaintControl != null)
+            m_CpEventPicturePaintControl.LoadEvent(snapshot.EventPictureIndex);
+        MessageWindowPaintFlag = snapshot.MessageWindowPaintFlag;
+        m_lPhaseCount = snapshot.PhaseCount;
+        NowMyPhase = (PHASE)snapshot.Phase;
+        NextMyPhase = (PHASE)snapshot.NextPhase;
+        DevSetSaveStatus("Runtime checkpoint restored");
     }
 
     private void DevLoadPersistentSaves()
