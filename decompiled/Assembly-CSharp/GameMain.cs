@@ -154,6 +154,8 @@ public class GameMain : MonoBehaviour
 
     private int init_flag;
 
+    private bool devQuickStart;
+
     public bool fresh_frame = true;
 
     private IEnumerator Inisialize_Coroutine()
@@ -272,8 +274,8 @@ public class GameMain : MonoBehaviour
         GlobalVariable.m_TransitionCTRL.FadeIdringBlack();
         GlobalVariable.CIRCLE_ENTER = false;
         myInputJoystick = PadInputCTRL.inputJoystick[0];
-        bool devQuickStart = TryLoadDevCheckpointAtStartup();
-        m_NowPhase = devQuickStart ? 12100 : 0;
+        devQuickStart = TryLoadDevCheckpointAtStartup();
+        m_NowPhase = 0;
         m_OldPhase = devQuickStart ? PHASE._STAGE_MAP : PHASE._INIT;
         ReturnPhase = PHASE._DEBUG_BOOT_MENU;
         m_TextProObj.SetActive(value: false);
@@ -441,7 +443,7 @@ public class GameMain : MonoBehaviour
                 m_TextPro.SetText("PHASE._INIT_LOAD +900");
                 m_NowPhase = 99100;
                 GlobalVariable.m_TransitionCTRL.LoadAnimeActive(flag: false);
-                m_NowPhase = 10100;
+                m_NowPhase = devQuickStart ? 12100 : 10100;
                 break;
             case 10100:
             {
