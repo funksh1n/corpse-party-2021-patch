@@ -1567,6 +1567,11 @@ public class MapControl : MonoBehaviour
                 DevSetSaveStatus("Save unavailable during initialization");
                 return;
             }
+            if (!DevCanCaptureCheckpoint())
+            {
+                DevSetSaveStatus("F5 works at idle map control only; checkpoint unchanged");
+                return;
+            }
             if (devCurrentSave != null)
             {
                 GlobalVariable.backUpDataFunction.Copy_GameData(devCurrentSave, ref devPreviousSave);
@@ -1607,6 +1612,17 @@ public class MapControl : MonoBehaviour
         {
             m_cpEventSubControl.m_MapTranslateOneFrame *= 2f;
         }
+    }
+
+    private bool DevCanCaptureCheckpoint()
+    {
+        return NowMyPhase == PHASE._KEY_INPUT
+            && m_cpEventSubControl != null
+            && !m_cpEventSubControl.m_ScriptEvent.bStaff
+            && !m_cpEventSubControl.m_ScriptEvent.bButtonWait
+            && !m_cpEventSubControl.m_ScriptEvent.bToTitle
+            && !m_cpEventSubControl.m_OpenMesList.bFlag
+            && (m_CpEventPicturePaintControl == null || m_CpEventPicturePaintControl.EventObj == null);
     }
 
     private static void DevSetSaveStatus(string status)
@@ -1657,6 +1673,11 @@ public class MapControl : MonoBehaviour
         if (devSaveOverlayObject == null || devSaveOverlayText == null)
         {
             return;
+        }
+        Renderer textRenderer = devSaveOverlayText.GetComponent<Renderer>();
+        if (textRenderer != null)
+        {
+            textRenderer.sortingOrder = 32767;
         }
         devSaveOverlayObject.SetActive(showOverlay);
         if (!showOverlay)

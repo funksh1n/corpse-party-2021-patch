@@ -12,7 +12,7 @@ The game assembly now includes live developer savepoints while a chapter is runn
 | F9 | Show or hide the controls and enable or disable F5–F7. |
 | Hold Shift | Run faster while developer controls are enabled. |
 
-F5 writes two separate checkpoint files (`CPDEV_CURRENT.bin` and `CPDEV_PREVIOUS.bin`) through the game's save system. They are separate from the normal numbered slots, survive closing and reopening the game, and load automatically into the developer checkpoint controls when you enter a chapter. F5–F7 only work while the controls are enabled with F9 and visible. F9 always works, so it can re-enable the controls after they are hidden. Each key press shows a short status message. Capture with F5, then test and press F6/F7 to return without restarting. F6/F7 use the game's map backup-load path to refresh the running map.
+F5 writes two separate checkpoint files (`CPDEV_CURRENT.bin` and `CPDEV_PREVIOUS.bin`) through the game's save system. It only captures at idle map control, outside dialogue, events, and CGs, because the save format cannot resume those event states safely. A rejected F5 press leaves both existing checkpoints unchanged and shows a status message. The checkpoints are separate from normal numbered slots, survive closing and reopening the game, and load automatically into the developer controls when you enter a chapter. F5–F7 only work while the controls are enabled with F9 and visible. F9 always works, so it can re-enable the controls after they are hidden. Each key press shows a short status message. F6/F7 use the game's map backup-load path to refresh the running map.
 
 ## Skip logos and boot into the current checkpoint
 
