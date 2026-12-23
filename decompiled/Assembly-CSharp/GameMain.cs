@@ -277,7 +277,7 @@ public class GameMain : MonoBehaviour
         devQuickStart = TryLoadDevCheckpointAtStartup();
         m_NowPhase = 0;
         m_OldPhase = devQuickStart ? PHASE._STAGE_MAP : PHASE._INIT;
-        ReturnPhase = PHASE._DEBUG_BOOT_MENU;
+        ReturnPhase = devQuickStart ? PHASE._STAGE_TITLE : PHASE._DEBUG_BOOT_MENU;
         m_TextProObj.SetActive(value: false);
         init_flag = 1;
         MyDebugLog.Log_ColorType("GameMain\u3000end ", 0);
