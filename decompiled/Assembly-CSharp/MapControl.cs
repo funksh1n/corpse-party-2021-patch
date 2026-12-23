@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
-using System.Runtime.Serialization;
 using CpClass;
 using CpDefine;
 using GameCommon;
@@ -1677,6 +1676,23 @@ public class MapControl : MonoBehaviour
         if (m_cpEventSubControl == null) return snapshot;
         snapshot.LocalData = m_cpEventSubControl.m_localData;
         snapshot.ScriptEvent = m_cpEventSubControl.m_ScriptEvent;
+        if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Data != null)
+        {
+            snapshot.ScriptNowPos = new float[snapshot.ScriptEvent.Data.Length * 3];
+            snapshot.ScriptMovePower = new float[snapshot.ScriptEvent.Data.Length * 3];
+            for (int i = 0; i < snapshot.ScriptEvent.Data.Length; i++)
+            {
+                Vector3 now = snapshot.ScriptEvent.Data[i].NowPos;
+                Vector3 move = snapshot.ScriptEvent.Data[i].MovePower;
+                int offset = i * 3;
+                snapshot.ScriptNowPos[offset] = now.x;
+                snapshot.ScriptNowPos[offset + 1] = now.y;
+                snapshot.ScriptNowPos[offset + 2] = now.z;
+                snapshot.ScriptMovePower[offset] = move.x;
+                snapshot.ScriptMovePower[offset + 1] = move.y;
+                snapshot.ScriptMovePower[offset + 2] = move.z;
+            }
+        }
         snapshot.MessageData = m_cpEventSubControl.m_CpEventMessageData;
         snapshot.TalkControl = m_cpEventSubControl.m_TalkWindowControl != null ? m_cpEventSubControl.m_TalkWindowControl.m_Control : null;
         snapshot.EventCounter = m_cpEventControl != null ? m_cpEventControl.PCounter : 0;
@@ -1794,27 +1810,7 @@ public class MapControl : MonoBehaviour
 
     private static BinaryFormatter DevCreateRuntimeFormatter()
     {
-        BinaryFormatter formatter = new BinaryFormatter();
-        SurrogateSelector selector = new SurrogateSelector();
-        selector.AddSurrogate(typeof(Vector3), new StreamingContext(StreamingContextStates.All), new DevVector3SerializationSurrogate());
-        formatter.SurrogateSelector = selector;
-        return formatter;
-    }
-
-    private sealed class DevVector3SerializationSurrogate : ISerializationSurrogate
-    {
-        public void GetObjectData(object obj, SerializationInfo info, StreamingContext context)
-        {
-            Vector3 value = (Vector3)obj;
-            info.AddValue("x", value.x);
-            info.AddValue("y", value.y);
-            info.AddValue("z", value.z);
-        }
-
-        public object SetObjectData(object obj, SerializationInfo info, StreamingContext context, ISurrogateSelector selector)
-        {
-            return new Vector3(info.GetSingle("x"), info.GetSingle("y"), info.GetSingle("z"));
-        }
+        return new BinaryFormatter();
     }
 
     private void DevRestoreRuntimeCheckpoint(DevRuntimeCheckpoint snapshot)
@@ -1825,6 +1821,16 @@ public class MapControl : MonoBehaviour
             ? m_cpEventSubControl.m_ScriptEvent.Effect.Fade.PaneObj : null;
         if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
             snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
+        if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Data != null && snapshot.ScriptNowPos != null && snapshot.ScriptMovePower != null)
+        {
+            int count = Math.Min(snapshot.ScriptEvent.Data.Length, Math.Min(snapshot.ScriptNowPos.Length, snapshot.ScriptMovePower.Length) / 3);
+            for (int i = 0; i < count; i++)
+            {
+                int offset = i * 3;
+                snapshot.ScriptEvent.Data[i].NowPos = new Vector3(snapshot.ScriptNowPos[offset], snapshot.ScriptNowPos[offset + 1], snapshot.ScriptNowPos[offset + 2]);
+                snapshot.ScriptEvent.Data[i].MovePower = new Vector3(snapshot.ScriptMovePower[offset], snapshot.ScriptMovePower[offset + 1], snapshot.ScriptMovePower[offset + 2]);
+            }
+        }
         m_cpEventSubControl.m_ScriptEvent = snapshot.ScriptEvent;
         m_cpEventSubControl.m_CpEventMessageData = snapshot.MessageData;
         if (m_cpEventControl != null) m_cpEventControl.PCounter = snapshot.EventCounter;

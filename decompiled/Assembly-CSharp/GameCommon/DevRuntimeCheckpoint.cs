@@ -8,6 +8,8 @@ public sealed class DevRuntimeCheckpoint
 {
     public CpEventSubControl.LocalData LocalData;
     public SCRIPT_EVENT ScriptEvent;
+    public float[] ScriptNowPos;
+    public float[] ScriptMovePower;
     public TalkWindowControl.Control TalkControl;
     public CpEventMessageData MessageData;
     public int EventCounter;
