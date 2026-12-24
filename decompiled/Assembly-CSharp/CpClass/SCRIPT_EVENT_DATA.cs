@@ -12,10 +12,8 @@ public class SCRIPT_EVENT_DATA
 
     public int AnimeCount;
 
-    [NonSerialized]
     public Vector3 NowPos;
 
-    [NonSerialized]
     public Vector3 MovePower;
 
     public sbyte cWalkFlag;

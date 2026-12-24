@@ -1678,19 +1678,34 @@ public class MapControl : MonoBehaviour
         snapshot.ScriptEvent = m_cpEventSubControl.m_ScriptEvent;
         if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Data != null)
         {
-            snapshot.ScriptNowPos = new float[snapshot.ScriptEvent.Data.Length * 3];
-            snapshot.ScriptMovePower = new float[snapshot.ScriptEvent.Data.Length * 3];
+            snapshot.ScriptData = new DevScriptEventDataCheckpoint[snapshot.ScriptEvent.Data.Length];
             for (int i = 0; i < snapshot.ScriptEvent.Data.Length; i++)
             {
-                Vector3 now = snapshot.ScriptEvent.Data[i].NowPos;
-                Vector3 move = snapshot.ScriptEvent.Data[i].MovePower;
-                int offset = i * 3;
-                snapshot.ScriptNowPos[offset] = now.x;
-                snapshot.ScriptNowPos[offset + 1] = now.y;
-                snapshot.ScriptNowPos[offset + 2] = now.z;
-                snapshot.ScriptMovePower[offset] = move.x;
-                snapshot.ScriptMovePower[offset + 1] = move.y;
-                snapshot.ScriptMovePower[offset + 2] = move.z;
+                SCRIPT_EVENT_DATA source = snapshot.ScriptEvent.Data[i];
+                Vector3 now = source.NowPos;
+                Vector3 move = source.MovePower;
+                snapshot.ScriptData[i] = new DevScriptEventDataCheckpoint
+                {
+                    Alive = source.Alive,
+                    AnimeType = source.AnimeType,
+                    AnimeCount = source.AnimeCount,
+                    NowX = now.x,
+                    NowY = now.y,
+                    NowZ = now.z,
+                    MoveX = move.x,
+                    MoveY = move.y,
+                    MoveZ = move.z,
+                    WalkFlag = source.cWalkFlag,
+                    WalkWait = source.cWalkWait,
+                    WalkEndFlag = source.cWalkEndFlag,
+                    Pad1 = source.pad1,
+                    Layout = source.Layout,
+                    EffectNumber = source.EffectNumber,
+                    EffectAnimeCount = source.EffectAnimeCount,
+                    EffectAnimeNumber = source.EffectAnimeNumber,
+                    Pad2 = source.pad2,
+                    EffectLayout = source.Effect_Layout
+                };
             }
         }
         snapshot.MessageData = m_cpEventSubControl.m_CpEventMessageData;
@@ -1782,10 +1797,16 @@ public class MapControl : MonoBehaviour
         using (MemoryStream stream = new MemoryStream())
         {
             GameObject fadePane = null;
+            SCRIPT_EVENT_DATA[] scriptData = null;
             if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
             {
                 fadePane = snapshot.ScriptEvent.Effect.Fade.PaneObj;
                 snapshot.ScriptEvent.Effect.Fade.PaneObj = null;
+            }
+            if (snapshot.ScriptEvent != null)
+            {
+                scriptData = snapshot.ScriptEvent.Data;
+                snapshot.ScriptEvent.Data = null;
             }
             try
             {
@@ -1795,6 +1816,8 @@ public class MapControl : MonoBehaviour
             {
                 if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
                     snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
+                if (snapshot.ScriptEvent != null)
+                    snapshot.ScriptEvent.Data = scriptData;
             }
             return stream.ToArray();
         }
@@ -1821,14 +1844,31 @@ public class MapControl : MonoBehaviour
             ? m_cpEventSubControl.m_ScriptEvent.Effect.Fade.PaneObj : null;
         if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
             snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
-        if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Data != null && snapshot.ScriptNowPos != null && snapshot.ScriptMovePower != null)
+        if (snapshot.ScriptEvent != null && snapshot.ScriptData != null)
         {
-            int count = Math.Min(snapshot.ScriptEvent.Data.Length, Math.Min(snapshot.ScriptNowPos.Length, snapshot.ScriptMovePower.Length) / 3);
+            int count = snapshot.ScriptData.Length;
+            snapshot.ScriptEvent.Data = new SCRIPT_EVENT_DATA[count];
             for (int i = 0; i < count; i++)
             {
-                int offset = i * 3;
-                snapshot.ScriptEvent.Data[i].NowPos = new Vector3(snapshot.ScriptNowPos[offset], snapshot.ScriptNowPos[offset + 1], snapshot.ScriptNowPos[offset + 2]);
-                snapshot.ScriptEvent.Data[i].MovePower = new Vector3(snapshot.ScriptMovePower[offset], snapshot.ScriptMovePower[offset + 1], snapshot.ScriptMovePower[offset + 2]);
+                DevScriptEventDataCheckpoint data = snapshot.ScriptData[i];
+                snapshot.ScriptEvent.Data[i] = new SCRIPT_EVENT_DATA
+                {
+                    Alive = data.Alive,
+                    AnimeType = data.AnimeType,
+                    AnimeCount = data.AnimeCount,
+                    NowPos = new Vector3(data.NowX, data.NowY, data.NowZ),
+                    MovePower = new Vector3(data.MoveX, data.MoveY, data.MoveZ),
+                    cWalkFlag = data.WalkFlag,
+                    cWalkWait = data.WalkWait,
+                    cWalkEndFlag = data.WalkEndFlag,
+                    pad1 = data.Pad1,
+                    Layout = data.Layout,
+                    EffectNumber = data.EffectNumber,
+                    EffectAnimeCount = data.EffectAnimeCount,
+                    EffectAnimeNumber = data.EffectAnimeNumber,
+                    pad2 = data.Pad2,
+                    Effect_Layout = data.EffectLayout
+                };
             }
         }
         m_cpEventSubControl.m_ScriptEvent = snapshot.ScriptEvent;
