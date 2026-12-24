@@ -155,6 +155,7 @@ public class TalkWindowControl : MonoBehaviour
             GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("AYU_0066");
             GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MAY_0020");
             GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("SAT_0034");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("SEI_0015");
             return;
         }
         GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice(voiceName);
