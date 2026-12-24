@@ -310,6 +310,7 @@ public class GameMain : MonoBehaviour
         GlobalVariable.m_backUpDataLoadFlag = 1;
         GlobalVariable.m_ScreenshotCTRL.SetTextureData(m_GameBackupData.Chapter, m_GameBackupData.ChapterLength);
         GlobalVariable.m_ScreenshotCTRL.SetTexture();
+        MapControl.DevQuickStartRequested = true;
         return true;
     }
 
