@@ -144,6 +144,20 @@ public class TalkWindowControl : MonoBehaviour
         voicelist_txt = data;
     }
 
+    private void PlayMessageVoice(int voiceNumber)
+    {
+        string voiceName = voicelist_txt.commonStringData[voiceNumber].Data;
+        if (voiceNumber == 2615 && voiceName == "NAO_0022")
+        {
+            // Chapter 1's 一同「は〜い。」 cue is stored as Naomi's clip;
+            // AYU_0066 is the confirmed matching Ayumi response.
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("NAO_0022");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("AYU_0066");
+            return;
+        }
+        GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice(voiceName);
+    }
+
     public void SetCpEventMessageData(CpEventMessageData _data)
     {
         m_Control.m_WindowPaintFlag = 1;
@@ -197,7 +211,7 @@ public class TalkWindowControl : MonoBehaviour
             GlobalVariable.m_SoundPlayerCTRL.Audio_StopVoice();
             if (m_Control.OriginalTiming != 2 && m_Control.OriginalTiming != 3 && GlobalVariable.SkipMode == 0)
             {
-                GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice(voicelist_txt.commonStringData[num].Data);
+                PlayMessageVoice(num);
             }
         }
         if (m_Control.WaitMax == 0)
@@ -325,7 +339,7 @@ public class TalkWindowControl : MonoBehaviour
                 m_Control.TimingCount++;
                 if (m_Control.OriginalTiming == m_Control.TimingCount && 0 < m_Control.VoiceNumber && m_Control.VoiceNumber < 65535 && GlobalVariable.SkipMode == 0)
                 {
-                    GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice(voicelist_txt.commonStringData[m_Control.VoiceNumber].Data);
+                    PlayMessageVoice(m_Control.VoiceNumber);
                 }
             }
             m_Control.Message = m_Control.OriginalMessage.Substring(0, m_Control.NowCount);
@@ -358,7 +372,7 @@ public class TalkWindowControl : MonoBehaviour
         m_EndArrowTrs.gameObject.SetActive(value: true);
         if (m_Control.OriginalTiming > m_Control.TimingCount && 0 < m_Control.VoiceNumber && m_Control.VoiceNumber < 65535 && GlobalVariable.SkipMode == 0)
         {
-            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice(voicelist_txt.commonStringData[m_Control.VoiceNumber].Data);
+            PlayMessageVoice(m_Control.VoiceNumber);
         }
     }
 
