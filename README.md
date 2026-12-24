@@ -3,8 +3,13 @@
 -devquickstart
 skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)
 
-f5 save
-f6 load current save
-f7 load previous save
-f9 show dev controls
+f5 save,
+f6 load current save,
+f7 load previous save,
+f9 show dev controls,
 shift run
+
+saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.
+wanted to do more but putting this on hold for now,
+since the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are. 
+(first it didn't work, then it played a bunch of random lines, then tried parsing/enumerating which were what, then gave up)
