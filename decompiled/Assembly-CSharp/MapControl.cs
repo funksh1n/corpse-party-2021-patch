@@ -1,8 +1,6 @@
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
-using System.Collections.Generic;
-using System.Reflection;
 using CpClass;
 using CpDefine;
 using GameCommon;
@@ -1677,39 +1675,7 @@ public class MapControl : MonoBehaviour
         DevRuntimeCheckpoint snapshot = new DevRuntimeCheckpoint();
         if (m_cpEventSubControl == null) return snapshot;
         snapshot.LocalData = m_cpEventSubControl.m_localData;
-        snapshot.ScriptEvent = m_cpEventSubControl.m_ScriptEvent;
-        if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Data != null)
-        {
-            snapshot.ScriptData = new DevScriptEventDataCheckpoint[snapshot.ScriptEvent.Data.Length];
-            for (int i = 0; i < snapshot.ScriptEvent.Data.Length; i++)
-            {
-                SCRIPT_EVENT_DATA source = snapshot.ScriptEvent.Data[i];
-                Vector3 now = source.NowPos;
-                Vector3 move = source.MovePower;
-                snapshot.ScriptData[i] = new DevScriptEventDataCheckpoint
-                {
-                    Alive = source.Alive,
-                    AnimeType = source.AnimeType,
-                    AnimeCount = source.AnimeCount,
-                    NowX = now.x,
-                    NowY = now.y,
-                    NowZ = now.z,
-                    MoveX = move.x,
-                    MoveY = move.y,
-                    MoveZ = move.z,
-                    WalkFlag = source.cWalkFlag,
-                    WalkWait = source.cWalkWait,
-                    WalkEndFlag = source.cWalkEndFlag,
-                    Pad1 = source.pad1,
-                    Layout = source.Layout,
-                    EffectNumber = source.EffectNumber,
-                    EffectAnimeCount = source.EffectAnimeCount,
-                    EffectAnimeNumber = source.EffectAnimeNumber,
-                    Pad2 = source.pad2,
-                    EffectLayout = source.Effect_Layout
-                };
-            }
-        }
+        snapshot.ScriptEvent = DevCaptureScriptEvent(m_cpEventSubControl.m_ScriptEvent);
         snapshot.MessageData = m_cpEventSubControl.m_CpEventMessageData;
         snapshot.TalkControl = m_cpEventSubControl.m_TalkWindowControl != null ? m_cpEventSubControl.m_TalkWindowControl.m_Control : null;
         snapshot.EventCounter = m_cpEventControl != null ? m_cpEventControl.PCounter : 0;
@@ -1725,6 +1691,68 @@ public class MapControl : MonoBehaviour
                 if (m_CpEventPicturePaintControl.eventgraphiclist_txt.cpEventPictureData[i].Name == activeName) { snapshot.EventPictureIndex = i; break; }
         }
         return snapshot;
+    }
+
+    private static DevScriptEventCheckpoint DevCaptureScriptEvent(SCRIPT_EVENT source)
+    {
+        if (source == null) return null;
+        DevScriptEventCheckpoint data = new DevScriptEventCheckpoint();
+        data.lMax = source.lMax; data.lIndex = source.lIndex; data.lReturnStok = source.lReturnStok;
+        data.bPlayCharacterPaintFlag = source.bPlayCharacterPaintFlag; data.lLightNumber = source.lLightNumber;
+        data.List = source.List; data.StockList = source.StockList; data.StockListCharaNo = source.StockListCharaNo;
+        data.lMaxOld = source.lMaxOld; data.lIndexOld = source.lIndexOld; data.lReturnStokOld = source.lReturnStokOld;
+        data.ListOld = source.ListOld; data.PtMenber = source.PtMenber; data.Chaser = source.Chaser;
+        data.lWaitCount = source.lWaitCount; data.bOldFlag = source.bOldFlag;
+        data.bMoveRunFlag = source.bMoveRunFlag; data.bEventChainFlag = source.bEventChainFlag;
+        data.bDeadNamePaint = source.bDeadNamePaint; data.lDeadNameFadeCount = source.lDeadNameFadeCount;
+        data.bToMovei = source.bToMovei; data.lSelectNumber = source.lSelectNumber;
+        data.InitEffect = source.InitEffect; data.EventBmp = source.EventBmp; data.Item = source.Item;
+        data.ItemPaint = source.ItemPaint; data.bObjOffFlag = source.bObjOffFlag;
+        data.LimitTime = source.LimitTime; data.lToTitleEndCount = source.lToTitleEndCount;
+        data.lToTitleSubEndCount = source.lToTitleSubEndCount; data.bToTitle = source.bToTitle;
+        data.bClear = source.bClear; data.bButtonWait = source.bButtonWait; data.bStaff = source.bStaff;
+        data.Staff_Layout = source.Staff_Layout; data.Next_Layout = source.Next_Layout;
+        if (source.Effect != null)
+        {
+            data.Effect = new DevEffectCheckpoint();
+            if (source.Effect.Brightness != null)
+            {
+                data.Effect.BrightnessUsed = source.Effect.Brightness.Used;
+                data.Effect.BrightnessNowLevel = source.Effect.Brightness.NowLevel;
+                data.Effect.BrightnessNextLevel = source.Effect.Brightness.NextLevel;
+                data.Effect.BrightnessChangeCount = source.Effect.Brightness.Change_Count;
+                data.Effect.BrightnessChangeOne = source.Effect.Brightness.Change_One;
+            }
+            if (source.Effect.Fade != null)
+            {
+                data.Effect.FadeUsed = source.Effect.Fade.Used;
+                data.Effect.FadeInOut = source.Effect.Fade.InOut;
+                data.Effect.FadeOneNumber = source.Effect.Fade.fOneNumber;
+                data.Effect.FadeTotalNumber = source.Effect.Fade.fTotalNumber;
+                data.Effect.FadeCount = source.Effect.Fade.lCount;
+                data.Effect.FadeType = source.Effect.Fade.lType;
+            }
+        }
+        if (source.Data != null)
+        {
+            data.Data = new DevScriptEventDataCheckpoint[source.Data.Length];
+            for (int i = 0; i < source.Data.Length; i++)
+            {
+                SCRIPT_EVENT_DATA item = source.Data[i];
+                Vector3 now = item.NowPos; Vector3 move = item.MovePower;
+                data.Data[i] = new DevScriptEventDataCheckpoint
+                {
+                    Alive = item.Alive, AnimeType = item.AnimeType, AnimeCount = item.AnimeCount,
+                    NowX = now.x, NowY = now.y, NowZ = now.z,
+                    MoveX = move.x, MoveY = move.y, MoveZ = move.z,
+                    WalkFlag = item.cWalkFlag, WalkWait = item.cWalkWait, WalkEndFlag = item.cWalkEndFlag,
+                    Pad1 = item.pad1, Layout = item.Layout, EffectNumber = item.EffectNumber,
+                    EffectAnimeCount = item.EffectAnimeCount, EffectAnimeNumber = item.EffectAnimeNumber,
+                    Pad2 = item.pad2, EffectLayout = item.Effect_Layout
+                };
+            }
+        }
+        return data;
     }
 
     private static void DevSetSaveStatus(string status)
@@ -1798,106 +1826,8 @@ public class MapControl : MonoBehaviour
     {
         using (MemoryStream stream = new MemoryStream())
         {
-            GameObject fadePane = null;
-            SCRIPT_EVENT_DATA[] scriptData = null;
-            if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
-            {
-                fadePane = snapshot.ScriptEvent.Effect.Fade.PaneObj;
-                snapshot.ScriptEvent.Effect.Fade.PaneObj = null;
-            }
-            if (snapshot.ScriptEvent != null)
-            {
-                scriptData = snapshot.ScriptEvent.Data;
-                snapshot.ScriptEvent.Data = null;
-            }
-            List<DevDetachedUnityReference> detachedReferences = new List<DevDetachedUnityReference>();
-            try
-            {
-                DevDetachUnityReferences(snapshot, new List<object>(), detachedReferences);
-                DevCreateRuntimeFormatter().Serialize(stream, snapshot);
-            }
-            finally
-            {
-                for (int i = detachedReferences.Count - 1; i >= 0; i--)
-                    detachedReferences[i].Restore();
-                if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
-                    snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
-                if (snapshot.ScriptEvent != null)
-                    snapshot.ScriptEvent.Data = scriptData;
-            }
+            new BinaryFormatter().Serialize(stream, snapshot);
             return stream.ToArray();
-        }
-    }
-
-    private static void DevDetachUnityReferences(object value, List<object> visited, List<DevDetachedUnityReference> detached)
-    {
-        if (value == null) return;
-        Type type = value.GetType();
-        if (type == typeof(string) || type.IsPrimitive || type.IsEnum || type.IsValueType || value is UnityEngine.Object)
-            return;
-        for (int i = 0; i < visited.Count; i++)
-            if (object.ReferenceEquals(visited[i], value)) return;
-        visited.Add(value);
-        Array array = value as Array;
-        if (array != null)
-        {
-            for (int i = 0; i < array.Length; i++)
-            {
-                object item = array.GetValue(i);
-                if (item is UnityEngine.Object)
-                {
-                    detached.Add(new DevDetachedUnityReference(array, i, item));
-                    array.SetValue(null, i);
-                }
-                else
-                {
-                    DevDetachUnityReferences(item, visited, detached);
-                }
-            }
-            return;
-        }
-        for (Type current = type; current != null; current = current.BaseType)
-        {
-            FieldInfo[] fields = current.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-            for (int i = 0; i < fields.Length; i++)
-            {
-                FieldInfo field = fields[i];
-                object fieldValue = field.GetValue(value);
-                if (fieldValue is UnityEngine.Object)
-                {
-                    detached.Add(new DevDetachedUnityReference(value, field, fieldValue));
-                    field.SetValue(value, null);
-                }
-                else
-                {
-                    DevDetachUnityReferences(fieldValue, visited, detached);
-                }
-            }
-        }
-    }
-
-    private sealed class DevDetachedUnityReference
-    {
-        private object owner;
-        private FieldInfo field;
-        private int index;
-        private object value;
-        private bool isArray;
-
-        public DevDetachedUnityReference(object owner, FieldInfo field, object value)
-        {
-            this.owner = owner; this.field = field; this.value = value;
-        }
-
-        public DevDetachedUnityReference(Array owner, int index, object value)
-        {
-            this.owner = owner; this.index = index; this.value = value; isArray = true;
-        }
-
-        public void Restore()
-        {
-            if (isArray) ((Array)owner).SetValue(value, index);
-            else field.SetValue(owner, value);
         }
     }
 
@@ -1905,13 +1835,8 @@ public class MapControl : MonoBehaviour
     {
         using (MemoryStream stream = new MemoryStream(bytes))
         {
-            return (DevRuntimeCheckpoint)DevCreateRuntimeFormatter().Deserialize(stream);
+            return (DevRuntimeCheckpoint)new BinaryFormatter().Deserialize(stream);
         }
-    }
-
-    private static BinaryFormatter DevCreateRuntimeFormatter()
-    {
-        return new BinaryFormatter();
     }
 
     private void DevRestoreRuntimeCheckpoint(DevRuntimeCheckpoint snapshot)
@@ -1920,36 +1845,7 @@ public class MapControl : MonoBehaviour
         m_cpEventSubControl.m_localData = snapshot.LocalData;
         GameObject fadePane = m_cpEventSubControl.m_ScriptEvent != null && m_cpEventSubControl.m_ScriptEvent.Effect != null
             ? m_cpEventSubControl.m_ScriptEvent.Effect.Fade.PaneObj : null;
-        if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
-            snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
-        if (snapshot.ScriptEvent != null && snapshot.ScriptData != null)
-        {
-            int count = snapshot.ScriptData.Length;
-            snapshot.ScriptEvent.Data = new SCRIPT_EVENT_DATA[count];
-            for (int i = 0; i < count; i++)
-            {
-                DevScriptEventDataCheckpoint data = snapshot.ScriptData[i];
-                snapshot.ScriptEvent.Data[i] = new SCRIPT_EVENT_DATA
-                {
-                    Alive = data.Alive,
-                    AnimeType = data.AnimeType,
-                    AnimeCount = data.AnimeCount,
-                    NowPos = new Vector3(data.NowX, data.NowY, data.NowZ),
-                    MovePower = new Vector3(data.MoveX, data.MoveY, data.MoveZ),
-                    cWalkFlag = data.WalkFlag,
-                    cWalkWait = data.WalkWait,
-                    cWalkEndFlag = data.WalkEndFlag,
-                    pad1 = data.Pad1,
-                    Layout = data.Layout,
-                    EffectNumber = data.EffectNumber,
-                    EffectAnimeCount = data.EffectAnimeCount,
-                    EffectAnimeNumber = data.EffectAnimeNumber,
-                    pad2 = data.Pad2,
-                    Effect_Layout = data.EffectLayout
-                };
-            }
-        }
-        m_cpEventSubControl.m_ScriptEvent = snapshot.ScriptEvent;
+        m_cpEventSubControl.m_ScriptEvent = DevRestoreScriptEvent(snapshot.ScriptEvent, fadePane);
         m_cpEventSubControl.m_CpEventMessageData = snapshot.MessageData;
         if (m_cpEventControl != null) m_cpEventControl.PCounter = snapshot.EventCounter;
         if (m_cpOldEventControl != null) m_cpOldEventControl.PCounter = snapshot.OldEventCounter;
@@ -1965,6 +1861,61 @@ public class MapControl : MonoBehaviour
         NowMyPhase = (PHASE)snapshot.Phase;
         NextMyPhase = (PHASE)snapshot.NextPhase;
         DevSetSaveStatus("Runtime checkpoint restored");
+    }
+
+    private static SCRIPT_EVENT DevRestoreScriptEvent(DevScriptEventCheckpoint data, GameObject fadePane)
+    {
+        if (data == null) return new SCRIPT_EVENT();
+        SCRIPT_EVENT target = new SCRIPT_EVENT();
+        target.lMax = data.lMax; target.lIndex = data.lIndex; target.lReturnStok = data.lReturnStok;
+        target.bPlayCharacterPaintFlag = data.bPlayCharacterPaintFlag; target.lLightNumber = data.lLightNumber;
+        target.List = data.List; target.StockList = data.StockList; target.StockListCharaNo = data.StockListCharaNo;
+        target.lMaxOld = data.lMaxOld; target.lIndexOld = data.lIndexOld; target.lReturnStokOld = data.lReturnStokOld;
+        target.ListOld = data.ListOld; target.PtMenber = data.PtMenber; target.Chaser = data.Chaser;
+        target.lWaitCount = data.lWaitCount; target.bOldFlag = data.bOldFlag;
+        target.bMoveRunFlag = data.bMoveRunFlag; target.bEventChainFlag = data.bEventChainFlag;
+        target.bDeadNamePaint = data.bDeadNamePaint; target.lDeadNameFadeCount = data.lDeadNameFadeCount;
+        target.bToMovei = data.bToMovei; target.lSelectNumber = data.lSelectNumber;
+        target.InitEffect = data.InitEffect; target.EventBmp = data.EventBmp; target.Item = data.Item;
+        target.ItemPaint = data.ItemPaint; target.bObjOffFlag = data.bObjOffFlag;
+        target.LimitTime = data.LimitTime; target.lToTitleEndCount = data.lToTitleEndCount;
+        target.lToTitleSubEndCount = data.lToTitleSubEndCount; target.bToTitle = data.bToTitle;
+        target.bClear = data.bClear; target.bButtonWait = data.bButtonWait; target.bStaff = data.bStaff;
+        target.Staff_Layout = data.Staff_Layout; target.Next_Layout = data.Next_Layout;
+        if (data.Effect != null)
+        {
+            target.Effect.Brightness.Used = data.Effect.BrightnessUsed;
+            target.Effect.Brightness.NowLevel = data.Effect.BrightnessNowLevel;
+            target.Effect.Brightness.NextLevel = data.Effect.BrightnessNextLevel;
+            target.Effect.Brightness.Change_Count = data.Effect.BrightnessChangeCount;
+            target.Effect.Brightness.Change_One = data.Effect.BrightnessChangeOne;
+            target.Effect.Fade.Used = data.Effect.FadeUsed;
+            target.Effect.Fade.PaneObj = fadePane;
+            target.Effect.Fade.InOut = data.Effect.FadeInOut;
+            target.Effect.Fade.fOneNumber = data.Effect.FadeOneNumber;
+            target.Effect.Fade.fTotalNumber = data.Effect.FadeTotalNumber;
+            target.Effect.Fade.lCount = data.Effect.FadeCount;
+            target.Effect.Fade.lType = data.Effect.FadeType;
+        }
+        if (data.Data != null)
+        {
+            target.Data = new SCRIPT_EVENT_DATA[data.Data.Length];
+            for (int i = 0; i < data.Data.Length; i++)
+            {
+                DevScriptEventDataCheckpoint item = data.Data[i];
+                target.Data[i] = new SCRIPT_EVENT_DATA
+                {
+                    Alive = item.Alive, AnimeType = item.AnimeType, AnimeCount = item.AnimeCount,
+                    NowPos = new Vector3(item.NowX, item.NowY, item.NowZ),
+                    MovePower = new Vector3(item.MoveX, item.MoveY, item.MoveZ),
+                    cWalkFlag = item.WalkFlag, cWalkWait = item.WalkWait, cWalkEndFlag = item.WalkEndFlag,
+                    pad1 = item.Pad1, Layout = item.Layout, EffectNumber = item.EffectNumber,
+                    EffectAnimeCount = item.EffectAnimeCount, EffectAnimeNumber = item.EffectAnimeNumber,
+                    pad2 = item.Pad2, Effect_Layout = item.EffectLayout
+                };
+            }
+        }
+        return target;
     }
 
     private void DevLoadPersistentSaves()
