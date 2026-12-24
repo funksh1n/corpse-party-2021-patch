@@ -13,3 +13,5 @@ saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.
 wanted to do more but putting this on hold for now,
 since the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are. 
 (first it didn't work, then it played a bunch of random lines, then tried parsing/enumerating which were what, then gave up)
+
+edit: after giving up i came back and extracted all the lines and found which ones were supposed to go to that line, so that works now. currently figuring out why earthquake sounds cut short
