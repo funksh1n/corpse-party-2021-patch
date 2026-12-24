@@ -153,7 +153,7 @@ public class TalkWindowControl : MonoBehaviour
             // AYU_0066 is the confirmed matching Ayumi response.
             GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("NAO_0022");
             GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("AYU_0066");
-            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MAY_0021");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MAY_0020");
             return;
         }
         GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice(voiceName);
