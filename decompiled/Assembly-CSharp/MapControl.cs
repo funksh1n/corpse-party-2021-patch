@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Collections.Generic;
+using System.Reflection;
 using CpClass;
 using CpDefine;
 using GameCommon;
@@ -1808,18 +1810,94 @@ public class MapControl : MonoBehaviour
                 scriptData = snapshot.ScriptEvent.Data;
                 snapshot.ScriptEvent.Data = null;
             }
+            List<DevDetachedUnityReference> detachedReferences = new List<DevDetachedUnityReference>();
             try
             {
+                DevDetachUnityReferences(snapshot, new List<object>(), detachedReferences);
                 DevCreateRuntimeFormatter().Serialize(stream, snapshot);
             }
             finally
             {
+                for (int i = detachedReferences.Count - 1; i >= 0; i--)
+                    detachedReferences[i].Restore();
                 if (snapshot.ScriptEvent != null && snapshot.ScriptEvent.Effect != null)
                     snapshot.ScriptEvent.Effect.Fade.PaneObj = fadePane;
                 if (snapshot.ScriptEvent != null)
                     snapshot.ScriptEvent.Data = scriptData;
             }
             return stream.ToArray();
+        }
+    }
+
+    private static void DevDetachUnityReferences(object value, List<object> visited, List<DevDetachedUnityReference> detached)
+    {
+        if (value == null) return;
+        Type type = value.GetType();
+        if (type == typeof(string) || type.IsPrimitive || type.IsEnum || type.IsValueType || value is UnityEngine.Object)
+            return;
+        for (int i = 0; i < visited.Count; i++)
+            if (object.ReferenceEquals(visited[i], value)) return;
+        visited.Add(value);
+        Array array = value as Array;
+        if (array != null)
+        {
+            for (int i = 0; i < array.Length; i++)
+            {
+                object item = array.GetValue(i);
+                if (item is UnityEngine.Object)
+                {
+                    detached.Add(new DevDetachedUnityReference(array, i, item));
+                    array.SetValue(null, i);
+                }
+                else
+                {
+                    DevDetachUnityReferences(item, visited, detached);
+                }
+            }
+            return;
+        }
+        for (Type current = type; current != null; current = current.BaseType)
+        {
+            FieldInfo[] fields = current.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                FieldInfo field = fields[i];
+                object fieldValue = field.GetValue(value);
+                if (fieldValue is UnityEngine.Object)
+                {
+                    detached.Add(new DevDetachedUnityReference(value, field, fieldValue));
+                    field.SetValue(value, null);
+                }
+                else
+                {
+                    DevDetachUnityReferences(fieldValue, visited, detached);
+                }
+            }
+        }
+    }
+
+    private sealed class DevDetachedUnityReference
+    {
+        private object owner;
+        private FieldInfo field;
+        private int index;
+        private object value;
+        private bool isArray;
+
+        public DevDetachedUnityReference(object owner, FieldInfo field, object value)
+        {
+            this.owner = owner; this.field = field; this.value = value;
+        }
+
+        public DevDetachedUnityReference(Array owner, int index, object value)
+        {
+            this.owner = owner; this.index = index; this.value = value; isArray = true;
+        }
+
+        public void Restore()
+        {
+            if (isArray) ((Array)owner).SetValue(value, index);
+            else field.SetValue(owner, value);
         }
     }
 
