@@ -29,7 +29,7 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 (retained sound effects **306** and **429** in the audio cache so Unity wouldn't unload them mid-playback during classroom map transitions)
 
 * PATCHED "in the beginning when everyone screams after the floor breaks open, only Satoshi's voice can be heard"  
-(added lines **MOR_0008**, **NAO_0027**, **AYU_0070**, **MAY_0023**, **SEI_0018**, **YOS_0016**, **YUI_0024**. **YUK_0015** was originally included, but i'm not actually sure this line was actually used in the final 3ds port, i don't hear it)
+(added lines **MOR_0008**, **NAO_0027**, **AYU_0070**, **MAY_0023**, **SEI_0018**, **YOS_0016**, **YUI_0024**. **YUK_0015** was originally included, but i'm not actually sure this line was used in the final 3ds port, b/c at least including it here, it goes on noticeably longer than the rest)
 
 * PATCHED "When they encounter the first corpse, Seiko's scream is cut off before it finishes."  
 (moved seiko's scream to a separate audio source that wouldn't be cut off by naomi's next line)  
