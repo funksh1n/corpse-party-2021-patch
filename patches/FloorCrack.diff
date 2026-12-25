@@ -1,0 +1,11 @@
+--- a/decompiled/Assembly-CSharp/SoundPlayerCTRL.cs
++++ b/decompiled/Assembly-CSharp/SoundPlayerCTRL.cs
+@@ -1117,3 +1117,7 @@
+         }
+-        audioClip_SE[num] = null;
++        // Keep floor cracks referenced while the classroom maps unload unused assets.
++        if (num != 306 && num != 429)
++        {
++            audioClip_SE[num] = null;
++        }
+     }
