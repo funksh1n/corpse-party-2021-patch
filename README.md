@@ -19,7 +19,7 @@ since the very first bug in the list (only naomi's line being heard when everyon
 edit: after giving up i came back and extracted all the lines and found which ones were supposed to go to that line, so that works now. currently figuring out why earthquake sounds cut short  
 
 patched "In the intro, when "All Present" respond to Yui, you can only hear Naomi's line. The same issue occurs when "The Girls" scream, you can only hear Naomi. And once again, when "All Present" gasp when they hear the door knocking, you only hear a single character. Finally, when "Everyone" screams as the floor opens, only Satoshi can be heard."  
-(by adding **NAO_0022.wav**, **AYU_0066.wav**, **MAY_0020.wav**, **SAT_0034.wav**, **SEI_0015.wav**, **YOS_0013.wav**, and **YUK_0012.wav**, morishige doesn't seem to have a は～い line, and naomi's was already playing. yui doesn't have this line)
+(by adding **AYU_0066.wav**, **MAY_0020.wav**, **SAT_0034.wav**, **SEI_0015.wav**, **YOS_0013.wav**, and **YUK_0012.wav**, morishige doesn't seem to have a は～い line, and naomi's was already playing as **NAO_0022.wav**. yui doesn't have this line)
 
 ###### 2026/12/24
 
