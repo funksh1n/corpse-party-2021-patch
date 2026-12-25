@@ -1679,6 +1679,7 @@ public class MapControl : MonoBehaviour
     {
         DevRuntimeCheckpoint snapshot = new DevRuntimeCheckpoint();
         snapshot.Media = DevCheckpointMedia.Capture(this);
+        snapshot.Portraits = DevCheckpointPortraits.Capture(this);
         if (m_cpEventSubControl == null) return snapshot;
         snapshot.LocalData = m_cpEventSubControl.m_localData;
         snapshot.ScriptEvent = DevCaptureScriptEvent(m_cpEventSubControl.m_ScriptEvent);
@@ -1692,7 +1693,7 @@ public class MapControl : MonoBehaviour
         snapshot.MessageWindowPaintFlag = MessageWindowPaintFlag;
         if (m_CpEventPicturePaintControl != null && m_CpEventPicturePaintControl.EventObj != null)
         {
-            string activeName = m_CpEventPicturePaintControl.EventObj.name.Replace(" (Clone)", string.Empty);
+            string activeName = m_CpEventPicturePaintControl.EventObj.name.Replace("(Clone)", string.Empty).Trim();
             for (int i = 0; i < m_CpEventPicturePaintControl.eventgraphiclist_txt.cpEventPictureData.Count; i++)
                 if (m_CpEventPicturePaintControl.eventgraphiclist_txt.cpEventPictureData[i].Name == activeName) { snapshot.EventPictureIndex = i; break; }
         }
@@ -1816,6 +1817,7 @@ public class MapControl : MonoBehaviour
             m_cpEventSubControl.m_TalkWindowControl.m_Control = snapshot.TalkControl;
             m_cpEventSubControl.m_TalkWindowControl.DevRestoreCheckpointDisplay();
         }
+        DevCheckpointPortraits.Restore(this, snapshot.Portraits);
         if (snapshot.EventPictureIndex >= 0 && m_CpEventPicturePaintControl != null)
             m_CpEventPicturePaintControl.LoadEvent(snapshot.EventPictureIndex);
         MessageWindowPaintFlag = snapshot.MessageWindowPaintFlag;
