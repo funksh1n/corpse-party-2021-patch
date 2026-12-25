@@ -147,6 +147,15 @@ public class TalkWindowControl : MonoBehaviour
     private void PlayMessageVoice(int voiceNumber)
     {
         string voiceName = voicelist_txt.commonStringData[voiceNumber].Data;
+        // The girls' blackout scream is stored as Naomi's voice alone.
+        if (voiceNumber == 2596 && GlobalVariable.CapterNumber == 0 && voiceName == "NAO_0000")
+        {
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("NAO_0000");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("AYU_0018");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MAY_0000");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("SEI_0000");
+            return;
+        }
         // The floor-collapse scream shares Satoshi's cue with an extra chapter.
         if (voiceNumber == 3803 && GlobalVariable.CapterNumber == 0 && voiceName == "SAT_0041")
         {
