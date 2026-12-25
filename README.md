@@ -21,7 +21,7 @@ wanted to do more but putting this on hold for now,
 * PATCHED (kinda, only the first part) "In the intro, when "All Present" respond to Yui, you can only hear Naomi's line. The same issue occurs when "The Girls" scream, you can only hear Naomi. And once again, when "All Present" gasp when they hear the door knocking, you only hear a single character. Finally, when "Everyone" screams as the floor opens, only Satoshi can be heard."  
 (added lines **AYU_0066**, **MAY_0020**, **SAT_0034**, **SEI_0015**, **YOS_0013**, and **YUK_0012**. morishige doesn't seem to have a は～い line, and naomi's was already playing as **NAO_0022**. yui doesn't have this line, so not included)  
 
-(it's worth noting from this point forward what i'm doing is going through the files to see which line is supposed to play when, and comparing it against a 3ds playthrough, since a 3ds playthrough i can't parse individual voices from it's possible i make mistakes and put the wrong scream somewhere, but i think i'm right)
+(it's worth noting from this point forward what i'm doing is going through the files to see which line is supposed to play when, and comparing it against a 3ds playthrough. since it's a final recording i can't parse individual voices, so it's possible i make mistakes and put the wrong scream somewhere, but i think i'm right for now)
 
 ###### 2026/12/24
 
