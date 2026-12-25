@@ -23,5 +23,7 @@ patched "In the intro, when "All Present" respond to Yui, you can only hear Naom
 
 ###### 2026/12/24
 
+fixed saving, now it doesn't continue playing previous music, stops screen shaking, and loads map correctly upon -devquickstart  
+
 patched "During the earthquake, the sound of the floor breaking open cuts itself short."  
 (by retaining sound effects **306** and **429** in the audio cache so Unity wouldn't unload them mid-playback during classroom map transitions)
