@@ -637,7 +637,9 @@ public class MapControl : MonoBehaviour
             case PHASE._MAP_RESTART:
                 Falset_MAP_RESTART_flag = 1;
                 MyDebugLog.Log_Time("MapControl PHASE._MAP_RESTART", 5);
-                if (devPendingRuntime != null)
+                // Quick start visits _MAP_RESTART before loading the saved map.
+                // Let that first pass consume the backup request before resuming dialogue.
+                if (devPendingRuntime != null && m_bLoadFlag)
                 {
                     DevRestoreRuntimeCheckpoint(devPendingRuntime);
                     devPendingRuntime = null;
