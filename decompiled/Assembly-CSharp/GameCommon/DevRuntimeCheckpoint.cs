@@ -6,6 +6,8 @@ namespace GameCommon;
 [Serializable]
 public sealed class DevRuntimeCheckpoint
 {
+    [System.Runtime.Serialization.OptionalField]
+    public DevCheckpointMedia Media;
     public CpEventSubControl.LocalData LocalData;
     public DevScriptEventCheckpoint ScriptEvent;
     public TalkWindowControl.Control TalkControl;

@@ -485,6 +485,7 @@ public class MapControl : MonoBehaviour
             {
                 MyDebugLog.Log_Time("MapControl PHASE._BACKUP_LOAD", 5);
                 m_bLoadFlag = true;
+                if (devPendingRuntime != null) DevCheckpointMedia.Reset(this);
                 CHAPTER_DATA cHAPTER_DATA = GlobalVariable.m_GameBackupData.cHAPTER_DATA;
                 message_skip_flag = GlobalVariable.m_GameBackupData.sysPAD2;
                 MyDebugLog.Log_ColorType("pSaveData.nBgmNumber = " + cHAPTER_DATA.nBgmNumber, 5);
@@ -1677,6 +1678,7 @@ public class MapControl : MonoBehaviour
     private DevRuntimeCheckpoint DevCaptureRuntimeCheckpoint()
     {
         DevRuntimeCheckpoint snapshot = new DevRuntimeCheckpoint();
+        snapshot.Media = DevCheckpointMedia.Capture(this);
         if (m_cpEventSubControl == null) return snapshot;
         snapshot.LocalData = m_cpEventSubControl.m_localData;
         snapshot.ScriptEvent = DevCaptureScriptEvent(m_cpEventSubControl.m_ScriptEvent);
@@ -1820,6 +1822,7 @@ public class MapControl : MonoBehaviour
         m_lPhaseCount = snapshot.PhaseCount;
         NowMyPhase = (PHASE)snapshot.Phase;
         NextMyPhase = (PHASE)snapshot.NextPhase;
+        DevCheckpointMedia.Restore(this, snapshot.Media);
         DevSetSaveStatus("Runtime checkpoint restored");
     }
 
