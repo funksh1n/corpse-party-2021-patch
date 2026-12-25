@@ -19,7 +19,7 @@ wanted to do more but putting this on hold for now,
 * edit: after giving up i came back and extracted all the lines and found which ones were supposed to go to that line, so that works now. currently figuring out why earthquake sounds cut short  
 
 * patched "In the intro, when "All Present" respond to Yui, you can only hear Naomi's line. The same issue occurs when "The Girls" scream, you can only hear Naomi. And once again, when "All Present" gasp when they hear the door knocking, you only hear a single character. Finally, when "Everyone" screams as the floor opens, only Satoshi can be heard."  
-* (by adding **AYU_0066.wav**, **MAY_0020.wav**, **SAT_0034.wav**, **SEI_0015.wav**, **YOS_0013.wav**, and **YUK_0012.wav**, morishige doesn't seem to have a は～い line, and naomi's was already playing as **NAO_0022.wav**. yui doesn't have this line)  
+* (by adding lines **AYU_0066**, **MAY_0020**, **SAT_0034**, **SEI_0015**, **YOS_0013**, and **YUK_0012**. morishige doesn't seem to have a は～い line, and naomi's was already playing as **NAO_0022**. yui doesn't have this line, so not included)  
 
 (it's worth noting from this point forward what i'm doing is going through the files to see which line is supposed to play when, and comparing it against a 3ds playthrough, since a 3ds playthrough i can't parse individual voices from it's possible i make mistakes and put the wrong scream somewhere, but i think i'm right)
 
@@ -29,6 +29,9 @@ wanted to do more but putting this on hold for now,
 
 * patched "During the earthquake, the sound of the floor breaking open cuts itself short."  
 (by retaining sound effects **306** and **429** in the audio cache so Unity wouldn't unload them mid-playback during classroom map transitions)
+
+* patched "in the beginning when everyone screams after the floor breaks open, only Satoshi's voice can be heard"  
+(by adding lines **MOR_0008**, **NAO_0027**, **AYU_0070**, **MAY_0023**, **SEI_0018**, **YOS_0016**, **YUI_0024**. **YUK_0015** was originally included, but i'm not actually sure this line was actually used in the final 3ds port, i don't hear it)
 
 * patched "When they encounter the first corpse, Seiko's scream is cut off before it finishes."  
 (moved seiko's scream to a separate audio source that wouldn't be cut off by naomi's next line)  
