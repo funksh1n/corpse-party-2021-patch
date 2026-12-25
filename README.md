@@ -36,5 +36,5 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 ###### 2026/12/25
 
-* PATCHED "The same issue occurs when "The Girls" scream, you can only hear Naomi."
+* PATCHED "The same issue occurs when "The Girls" scream, you can only hear Naomi."  
 (added lines **AYU_0018**, **MAY_0000**, **SEI_0000** to already-existing **NAO_0000**)
