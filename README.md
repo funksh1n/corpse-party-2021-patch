@@ -2,14 +2,13 @@
 
 ###### 2026/12/23
 
--devquickstart
-skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)  
+launch option <code>-devquickstart</code> skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)  
 
-f5 save  
-f6 load current save  
-f7 load previous save  
-f9 show dev controls  
-shift run  
+<code>f5</code> save  
+<code>f6</code> load current save  
+<code>f7</code> load previous save  
+<code>f9</code> show dev controls  
+<code>shift</code> run  
 
 * saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.  
 wanted to do more but putting this on hold for now,  
