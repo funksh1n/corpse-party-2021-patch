@@ -35,3 +35,5 @@ wanted to do more but putting this on hold for now,
 
 * patched "When they encounter the first corpse, Seiko's scream is cut off before it finishes."  
 (moved seiko's scream to a separate audio source that wouldn't be cut off by naomi's next line)  
+
+** i just read the rest of the first bug mentioned, i only patched the part where you only hear naomi's line, i didn't try the rest of "the girls" scream and such.
