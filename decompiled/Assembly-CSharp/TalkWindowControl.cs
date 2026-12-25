@@ -314,6 +314,15 @@ public class TalkWindowControl : MonoBehaviour
         SetMessage();
     }
 
+    private bool IsScriptedSeikoScream()
+    {
+        // The first corpse event plays SEI_0077 before opening an unvoiced auto-page.
+        if (m_Control.VoiceNumber != 0 || GlobalVariable.CapterNumber != 0 || GlobalVariable.SkipMode != 0)
+            return false;
+        var clip = GlobalVariable.m_SoundPlayerCTRL.audioClip_VOICE;
+        return clip != null && clip.name == "SEI_0077";
+    }
+
     public void IncrementMessage()
     {
         if (!m_Control.paintOnFlag)
@@ -328,7 +337,9 @@ public class TalkWindowControl : MonoBehaviour
         if (m_Control.m_AutoNextWait > 0)
         {
             m_Control.m_AutoNextWait--;
-            if (m_Control.m_AutoNextWait == 0 && 0 < m_Control.VoiceNumber && m_Control.VoiceNumber < 65535 && GlobalVariable.m_SoundPlayerCTRL.Audio_CheckVoicePlaying())
+            if (m_Control.m_AutoNextWait == 0 &&
+                (IsScriptedSeikoScream() || (0 < m_Control.VoiceNumber && m_Control.VoiceNumber < 65535)) &&
+                GlobalVariable.m_SoundPlayerCTRL.Audio_CheckVoicePlaying())
             {
                 MyDebugLog.Log_ColorType("IncrementMessage  m_AutoNextWait Audio_CheckVoicePlaying", 6);
                 m_Control.m_AutoNextWait = 1;
