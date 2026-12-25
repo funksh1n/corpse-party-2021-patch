@@ -1,17 +1,25 @@
 ﻿# corpse-party-2021-patch
 
+###### 2026/12/23
+
 -devquickstart
-skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)
+skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)  
 
-f5 save,
-f6 load current save,
-f7 load previous save,
-f9 show dev controls,
-shift run
+f5 save  
+f6 load current save  
+f7 load previous save  
+f9 show dev controls  
+shift run  
 
-saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.
-wanted to do more but putting this on hold for now,
-since the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are. 
-(first it didn't work, then it played a bunch of random lines, then tried parsing/enumerating which were what, then gave up)
+saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.  
+wanted to do more but putting this on hold for now,  
+since the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are.  
+(first it didn't work, then it played a bunch of random lines, then tried parsing/enumerating which were what, then gave up)  
 
-edit: after giving up i came back and extracted all the lines and found which ones were supposed to go to that line, so that works now. currently figuring out why earthquake sounds cut short
+edit: after giving up i came back and extracted all the lines and found which ones were supposed to go to that line, so that works now. currently figuring out why earthquake sounds cut short  
+
+patched "In the intro, when "All Present" respond to Yui, you can only hear Naomi's line. The same issue occurs when "The Girls" scream, you can only hear Naomi. And once again, when "All Present" gasp when they hear the door knocking, you only hear a single character. Finally, when "Everyone" screams as the floor opens, only Satoshi can be heard."
+
+###### 2026/12/24
+
+patched "During the earthquake, the sound of the floor breaking open cuts itself short."
