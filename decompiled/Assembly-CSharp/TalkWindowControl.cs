@@ -147,6 +147,19 @@ public class TalkWindowControl : MonoBehaviour
     private void PlayMessageVoice(int voiceNumber)
     {
         string voiceName = voicelist_txt.commonStringData[voiceNumber].Data;
+        // The floor-collapse scream shares Satoshi's cue with an extra chapter.
+        if (voiceNumber == 3803 && GlobalVariable.CapterNumber == 0 && voiceName == "SAT_0041")
+        {
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("SAT_0041");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MOR_0008");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("NAO_0027");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("AYU_0070");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MAY_0023");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("SEI_0018");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("YOS_0016");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("YUI_0024");
+            return;
+        }
         if (voiceNumber == 2615 && voiceName == "NAO_0022")
         {
             // Chapter 1's 一同「は〜い。」 cue is stored as Naomi's clip;
