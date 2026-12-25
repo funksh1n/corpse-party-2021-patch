@@ -30,7 +30,7 @@ $il.InsertBefore($original, $il.Create($op::Ldloc_0))
 $il.InsertBefore($original, $il.Create($op::Ldstr, 'SAT_0041'))
 $il.InsertBefore($original, $il.Create($op::Call, $equals))
 $il.InsertBefore($original, $il.Create($op::Brfalse, $original))
-foreach ($name in 'SAT_0041','MOR_0008','NAO_0027','AYU_0070','MAY_0023','SEI_0018','YOS_0016','YUI_0024','YUK_0015') {
+foreach ($name in 'SAT_0041','MOR_0008','NAO_0027','AYU_0070','MAY_0023','SEI_0018','YOS_0016','YUI_0024') {
     $il.InsertBefore($original, $il.Create($op::Ldsfld, $player))
     $il.InsertBefore($original, $il.Create($op::Ldstr, $name))
     $il.InsertBefore($original, $il.Create($op::Callvirt, $play))
