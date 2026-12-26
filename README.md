@@ -47,5 +47,9 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 * PATCHED "Seiko attempting to pry open the window in the first room is missing its creaking sounds."
 (layered **SEI_0025** (seiko grunting), **SE040** (creaking), and subtracted sounds from 3ds final recording to reshape into a rising swish-like movement)
 
+
+* PATCHED "When Seiko attempts to say Naomi's name when hanging from the noose, a creaking rope SFX is missing."
+(**SEI_0253** now plays along with **SE040 - COP-SE_k014_rope_kisimi_Long_02**)
+
 * PATCHED "Naomi's shrieks when getting hit more than once by the ghost in the Infirmary are missing."
 (**NAO_0252** is silent (or nearly, boosting didn't help), so subtracted from psp final recording ghost's "impact" sound and background infirmary music to islate naomi's eek)
