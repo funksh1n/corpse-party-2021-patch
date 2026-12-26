@@ -30,7 +30,8 @@ $il.InsertBefore($original, $il.Create($op::Ldloc_0))
 $il.InsertBefore($original, $il.Create($op::Ldstr, 'MAY_0003'))
 $il.InsertBefore($original, $il.Create($op::Call, $equals))
 $il.InsertBefore($original, $il.Create($op::Brfalse, $original))
-foreach ($name in 'MAY_0003','AYU_0023','SEI_0002','NAO_0004') {
+# MAY_0003 resolves to Sound/Voice3 (9165) before Sound/Voice (3065).
+foreach ($name in 'MAY_0003','SEI_0002','NAO_0004') {
     $il.InsertBefore($original, $il.Create($op::Ldsfld, $player))
     $il.InsertBefore($original, $il.Create($op::Ldstr, $name))
     $il.InsertBefore($original, $il.Create($op::Callvirt, $play))
