@@ -42,4 +42,4 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 * fixed a saving bug where previous character portrait would remain on-screen and the savepoint one wouldn't load
 
 * PATCHED "when "All Present" gasp when they hear the door knocking, you only hear a single character."
-(removed **MAY_0003***, added **MAY_0003__9165**, **SEI_0002**, **NAO_0004**. the mayu line added has ayumi's voice as well, it sounded kinda weird to me to be using **AYU_0023** with mayu's original line, so opted for this)
+(removed **MAY_0003**, added **MAY_0003__9165** (mayu & ayumi), **SEI_0002**, **NAO_0004**. i tried using mayu's original line with **AYU_0023** but it sounded off, so opted for this)
