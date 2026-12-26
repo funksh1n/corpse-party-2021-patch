@@ -43,3 +43,6 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "when "All Present" [ayumi & mayu & naomi & seiko] gasp when they hear the door knocking, you only hear a single character."
 (removed **MAY_0003**, added **MAY_0003__9165** (mayu & ayumi), **SEI_0002**, **NAO_0004**. i tried using mayu's original line with **AYU_0023** but it sounded off, so opted for this)
+
+* PATCHED "Seiko attempting to pry open the window in the first room is missing its creaking sounds."
+(layered **SEI_0025** (seiko grunting), **SE040** (creaking), and subtracted sounds from 3ds final recording to reshape into a rising swish-like movement)
