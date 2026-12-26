@@ -147,6 +147,15 @@ public class TalkWindowControl : MonoBehaviour
     private void PlayMessageVoice(int voiceNumber)
     {
         string voiceName = voicelist_txt.commonStringData[voiceNumber].Data;
+        // The four girls gasp at the knock, but the dialogue only names Mayu's clip.
+        if (voiceNumber == 2030 && GlobalVariable.CapterNumber == 0 && voiceName == "MAY_0003")
+        {
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("MAY_0003");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("AYU_0023");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("SEI_0002");
+            GlobalVariable.m_SoundPlayerCTRL.Audio_PlayVoice("NAO_0004");
+            return;
+        }
         // The girls' blackout scream is stored as Naomi's voice alone.
         if (voiceNumber == 2596 && GlobalVariable.CapterNumber == 0 && voiceName == "NAO_0000")
         {
