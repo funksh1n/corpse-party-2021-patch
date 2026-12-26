@@ -54,5 +54,5 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 * PATCHED "Naomi's shrieks when getting hit more than once by the ghost in the Infirmary are missing."
 (**NAO_0252** is silent (or nearly, boosting didn't help), so subtracted from psp final recording ghost's "impact" sound and background infirmary music to islate naomi's eek)
 
-* PATCHED "Naomi grabbing the bucket full of maggots is missing sound when she tips them all out."
+* PATCHED "Naomi grabbing the bucket full of maggots is missing sound when she tips them all out."  
 (**SE062 - cop-se_k025** now plays alongside **NAO_0353**)
