@@ -52,7 +52,7 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 (**SEI_0253** now plays along with **SE040 - COP-SE_k014_rope_kisimi_Long_02**)
 
 * PATCHED "Naomi's shrieks when getting hit more than once by the ghost in the Infirmary are missing."
-(**NAO_0252** is silent (or nearly, boosting didn't help), so subtracted from psp final recording ghost's "impact" sound and background infirmary music to islate naomi's eek)
+(**NAO_0252** is silent (or nearly, boosting didn't help), so subtracted from psp final recording ghost's "impact" sound and background infirmary music to isolate naomi's eek)
 
 * PATCHED "Naomi grabbing the bucket full of maggots is missing sound when she tips them all out."  
 (**SE062 - cop-se_k025** now plays alongside **NAO_0353**)
