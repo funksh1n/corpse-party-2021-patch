@@ -1,5 +1,7 @@
 ﻿# corpse-party-2021-patch
 
+currently thinking of doing chapter-by-chapter releases once each is done. currently this page just houses the modified code. we will see
+
 ###### 2026/12/23
 
 launch option <code>-devquickstart</code> skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)  
