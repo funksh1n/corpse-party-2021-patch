@@ -6,10 +6,11 @@ currently thinking of doing chapter-by-chapter releases once each is done. curre
 
 launch option <code>-devquickstart</code> skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)  
 
+<code>f2</code> toggle full-screen mod (enabled by default)  
 <code>f5</code> save  
 <code>f6</code> load current save  
 <code>f7</code> load previous save  
-<code>f9</code> show dev controls  
+<code>f9</code> show dev controls (disabled by default)  
 <code>shift</code> run  
 
 * saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.  
@@ -73,3 +74,5 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 * PATCHED no strings music playing after children's laughter and before the wrong end screen in Wrong End 1
 (restored **CORP-PC-016** after the blood drops)  
 **I HAVEN'T TESTED EVERY POSSIBLE ENDING! so it's possible this track is supposed to play elsewhere too. if it is, gimme a holler!**
+
+* CREATED chapter 1 patch v1.0.0. successfully tested locally, unsure how well it'll play with other machines
