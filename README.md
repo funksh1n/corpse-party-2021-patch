@@ -8,11 +8,11 @@ An unofficial patch for the Steam version of Corpse Party (2021), restoring miss
 
 **Current progress:**
 
-  ☒ Chapter 1  
-  ☐ Chapter 2  
-  ☐ Chapter 3  
-  ☐ Chapter 4  
-  ☐ Chapter 5
+&nbsp;☒  Chapter 1  
+&nbsp;☐  Chapter 2  
+&nbsp;☐  Chapter 3  
+&nbsp;☐  Chapter 4  
+&nbsp;☐  Chapter 5
 
 ## Features
 
