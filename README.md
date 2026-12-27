@@ -69,3 +69,7 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "Finally, various sounds are missing when she removes her own tongue."
 (same as previous, but added blood splattering sound **02 - SE208 - COP-SE_k116_chisibuki**)
+
+* PATCHED no strings music playing after children's laughter and before the wrong end screen in Wrong End 1
+(restored **CORP-PC-016** after the blood drops)  
+**I HAVEN'T TESTED EVERY POSSIBLE ENDING! so it's possible this track is supposed to play elsewhere too. if it is, gimme a holler!**
