@@ -85,4 +85,4 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 (restored **CORP-PC-016** after the blood drops)  
 **I HAVEN'T TESTED EVERY POSSIBLE ENDING! so it's possible this track is supposed to play elsewhere too. if it is, gimme a holler!**
 
-* CREATED chapter 1 patch v1.0.0. successfully tested locally, unsure how well it'll play with other machines
+* CREATED chapter 1 patch v1.0.0. successfully tested locally, unsure how nicely it'll play with other machines, but it *should* work
