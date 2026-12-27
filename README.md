@@ -2,6 +2,10 @@
 
 An unofficial patch for the Steam version of Corpse Party (2021), restoring missing audio, fixing bugs and introducing optional quality-of-life improvements.
 
+[![Download](https://img.shields.io/badge/Download-v1.0.0-brightgreen?style=for-the-badge&logo=github)](https://github.com/funksh1n/corpse-party-2021-patch/releases/download/1.0.0/CorpseParty2021-Patch-v1.0.0.zip)
+
+[Release notes](https://github.com/funksh1n/corpse-party-2021-patch/releases/tag/1.0.0) · [All releases](https://github.com/funksh1n/corpse-party-2021-patch/releases) · [Report a bug](https://github.com/funksh1n/corpse-party-2021-patch/issues)
+
 **Current progress:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;☒&nbsp;&nbsp;Chapter 1  
@@ -9,10 +13,6 @@ An unofficial patch for the Steam version of Corpse Party (2021), restoring miss
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 3  
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 4  
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 5
-
-[![Download](https://img.shields.io/badge/Download-v1.0.0-brightgreen?style=for-the-badge&logo=github)](https://github.com/funksh1n/corpse-party-2021-patch/releases/download/1.0.0/CorpseParty2021-Patch-v1.0.0.zip)
-
-[Release notes](https://github.com/funksh1n/corpse-party-2021-patch/releases/tag/1.0.0) · [All releases](https://github.com/funksh1n/corpse-party-2021-patch/releases) · [Report a bug](https://github.com/funksh1n/corpse-party-2021-patch/issues)
 
 ## Installation
 
