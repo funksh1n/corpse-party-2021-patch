@@ -31,9 +31,31 @@ Developer controls are disabled by default and can be enabled with F9.
 
 > [!NOTE]
 > F5, F6, F7 and sprinting require developer controls to be enabled.
-> Custom savepoints are experimental.
+> Custom savepoints are experimental and may not always behave as expected. I recommend continuing to use the in-game saving system.
 
 ---
+
+## Launch options
+
+### `-devquickstart`
+
+Skips the startup logos and title screen, loading directly into your most recent custom savepoint.
+
+If no valid savepoint exists, the game starts normally.
+
+Works independently of whether the F9 developer panel is enabled.
+
+To enable it:
+
+1. Right-click Corpse Party (2021) in your Steam library.
+2. Select **Properties**.
+3. Under **General → Launch Options**, enter `-devquickstart`.
+
+Remove the launch option to restore normal startup behaviour.
+
+> [!NOTE]
+> This is an optional experimental feature intended primarily for
+> testing and debugging.
 
 ## Development log
 
