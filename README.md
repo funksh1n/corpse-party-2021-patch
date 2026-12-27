@@ -58,3 +58,8 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "Naomi grabbing the bucket full of maggots is missing sound when she tips them all out."  
 (**SE062 - cop-se_k025** now plays alongside **NAO_0353**)
+
+###### 2026/12/27
+
+* PATCHED "During Wrong End 1, the sound of the scissors clanging against teeth is absent when Naomi's line says "*chortle* *choke*", though the snipping sound works just fine."  
+(tried isolating that sound from the psp recording (subtracting naomi's line and the background music) and cleaning it up, layered pc's naomi line and bgm over it)
