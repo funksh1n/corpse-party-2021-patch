@@ -66,3 +66,6 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "In addition, another scissor noise is missing during "*gasp* *gurgle*"."  
 (same as previous)
+
+* PATCHED "Finally, various sounds are missing when she removes her own tongue."
+(same as previous, but added blood splattering sound **02 - SE208 - COP-SE_k116_chisibuki**)
