@@ -8,6 +8,31 @@ An unofficial patch for the Steam version of Corpse Party (2021), restoring miss
 
 **Current progress:** Chapter 1 complete. Further chapters are planned.
 
+## Features
+
+- Bug fixes and restored audio based on the PSP and 3DS versions.
+- Fullscreen mod, removing the decorative border and hiding HUD elements until the pause menu is opened.
+- Optional sprinting and custom savepoints.
+- Persistent settings between launches.
+
+## Controls
+
+| Key | Function |
+| --- | --- |
+| F2 | Toggle fullscreen mod |
+| F9 | Toggle developer controls |
+| F5 | Create savepoint |
+| F6 | Load current savepoint |
+| F7 | Load previous savepoint |
+| Shift | Sprint |
+
+The fullscreen mod is enabled by default and can be disabled with F2.
+Developer controls are disabled by default and can be enabled with F9.
+
+> [!NOTE]
+> F5, F6, F7 and sprinting require developer controls to be enabled.
+> Custom savepoints are experimental.
+
 ---
 
 ## Development log
