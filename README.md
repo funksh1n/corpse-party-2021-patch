@@ -6,12 +6,13 @@ An unofficial patch for the Steam version of Corpse Party (2021), restoring miss
 
 [Release notes](https://github.com/funksh1n/corpse-party-2021-patch/releases/tag/1.0.0) · [All releases](https://github.com/funksh1n/corpse-party-2021-patch/releases) · [Report a bug](https://github.com/funksh1n/corpse-party-2021-patch/issues)
 
-**Current progress:**  
-[x] Chapter 1  
-[ ] Chapter 2  
-[ ] Chapter 3  
-[ ] Chapter 4  
-[ ] Chapter 5  
+**Current progress:**
+
+- [x] Chapter 1
+- [ ] Chapter 2
+- [ ] Chapter 3
+- [ ] Chapter 4
+- [ ] Chapter 5
 
 ## Features
 
