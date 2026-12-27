@@ -2,10 +2,6 @@
 
 An unofficial patch for the Steam version of Corpse Party (2021), restoring missing audio, fixing bugs and introducing optional quality-of-life improvements.
 
-[![Download](https://img.shields.io/badge/Download-v1.0.0-brightgreen?style=for-the-badge&logo=github)](https://github.com/funksh1n/corpse-party-2021-patch/releases/download/1.0.0/CorpseParty2021-Patch-v1.0.0.zip)
-
-[Release notes](https://github.com/funksh1n/corpse-party-2021-patch/releases/tag/1.0.0) · [All releases](https://github.com/funksh1n/corpse-party-2021-patch/releases) · [Report a bug](https://github.com/funksh1n/corpse-party-2021-patch/issues)
-
 **Current progress:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;☒&nbsp;&nbsp;Chapter 1  
@@ -13,6 +9,43 @@ An unofficial patch for the Steam version of Corpse Party (2021), restoring miss
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 3  
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 4  
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 5
+
+[![Download](https://img.shields.io/badge/Download-v1.0.0-brightgreen?style=for-the-badge&logo=github)](https://github.com/funksh1n/corpse-party-2021-patch/releases/download/1.0.0/CorpseParty2021-Patch-v1.0.0.zip)
+
+[Release notes](https://github.com/funksh1n/corpse-party-2021-patch/releases/tag/1.0.0) · [All releases](https://github.com/funksh1n/corpse-party-2021-patch/releases) · [Report a bug](https://github.com/funksh1n/corpse-party-2021-patch/issues)
+
+## Installation
+
+1. Download the latest patch using the button above.
+2. Extract the contents of the ZIP file.
+3. Close the game and run `Install.exe`.
+4. Confirm that the correct game directory has been detected, or manually select `CorpseParty.exe`.
+5. Click **Install** and wait for installation to complete.
+6. Launch the game normally through Steam.
+
+The installer automatically backs up your original game files.
+
+### Requirements
+
+- Steam version of Corpse Party (2021) for Windows.
+- An unmodified installation of the game.
+- At least 1.6 GB of available disk space.
+
+> [!IMPORTANT]
+> Windows SmartScreen may display a "Windows protected your PC" warning because the installer is unsigned.
+> Only download the patch from this repository's official Releases page.
+
+## Uninstallation
+
+1. Close the game.
+2. Run `Uninstall.exe`.
+3. Confirm the game directory and click **Uninstall**.
+
+Your original game files will be restored. Save data will remain unaffected.
+
+> [!WARNING]
+> Do not delete the `CP2021-backup-v1` folder from your game directory.
+> It contains the original files required for uninstallation.
 
 ## Features
 
