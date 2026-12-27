@@ -1,0 +1,21 @@
+v1.0.0 | Chapter 1
+
+Audio
+- Restored overlapping voices in the classroom response, blackout screams,
+  door-knock gasp and floor collapse.
+- Preserved floor-cracking sounds through scene transitions.
+- Let Seiko finish screaming at the first corpse while she runs.
+- Added the window creak and release and Naomi's repeated infirmary reaction.
+- Restored the rope creak and the bucket spill.
+- Restored scissors contacts, blood spray and impacts in Wrong End 1.
+  Restored the string cue between the blood drops and the ending screen.
+  Several effects use audio recovered from PSP or 3DS recordings and may
+  differ from the original mix.
+
+Gameplay
+- F2 toggles the map frame and gameplay HUD. The default hides the frame
+  and shows the HUD when paused.
+- F9 enables or disables experimental checkpoints and Shift sprinting.
+  These start disabled. Checkpoint loads reset scene audio, shake and portraits.
+- Both choices persist across launches. The framed view fits the full scene
+  inside the border and the developer panel renders above it.

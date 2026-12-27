@@ -1,0 +1,8 @@
+/build/
+/CleanTest/
+/package/*
+!/package/README.txt
+!/package/CHANGELOG.txt
+/*.zip
+/*.zip.sha256
+__pycache__/
