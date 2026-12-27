@@ -63,3 +63,6 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "During Wrong End 1, the sound of the scissors clanging against teeth is absent when Naomi's line says "*chortle* *choke*", though the snipping sound works just fine."  
 (tried isolating that sound from the psp recording (subtracting naomi's line and the background music) and cleaning it up, layered pc's naomi line and bgm over it)
+
+* PATCHED "In addition, another scissor noise is missing during "*gasp* *gurgle*"."  
+(same as previous)
