@@ -33,7 +33,7 @@ The installer automatically backs up your original game files.
 
 > [!IMPORTANT]
 > Windows SmartScreen may display a "Windows protected your PC" warning because the installer is unsigned.
-> Only download the patch from this repository's official Releases page.
+> Please only download the patch from this repository's official Releases page.
 
 ## Uninstallation
 
