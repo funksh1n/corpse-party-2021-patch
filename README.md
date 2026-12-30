@@ -100,15 +100,6 @@ Remove the launch option to restore normal startup behaviour.
 
 ###### 2026/12/23
 
-launch option <code>-devquickstart</code> skips logos & title, goes straight to latest checkpoint (if missing/invalid, game starts normally)  
-
-<code>f2</code> toggle full-screen mod (enabled by default)  
-<code>f5</code> save  
-<code>f6</code> load current save  
-<code>f7</code> load previous save  
-<code>f9</code> show dev controls (disabled by default)  
-<code>shift</code> run  
-
 * saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.  
 wanted to do more but putting this on hold for now, since regarding the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are 
 (first it didn't work, then it played a bunch of random lines, then tried parsing/enumerating which were what, then gave up)  
