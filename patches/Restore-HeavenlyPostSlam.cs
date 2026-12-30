@@ -16,20 +16,28 @@ class RestoreHeavenlyPostSlam {
     static int Dispatch(CpEventSubControl sub, int op, int[] args, byte[] script, int pc) {
         // Both ghost attack routes slide two door panels before SE322.
         // The earlier newspaper event uses the same SE302 but different panels.
-        if (op != 14 || args[0] != 302 || args[1] != 1 ||
-            (script.Length != 65952 && script.Length != 65984) ||
-            (pc != 1524 && pc != (script.Length == 65984 ? 8193 : 8189)))
+        if (args[1] != 1 || (script.Length != 65952 && script.Length != 65984))
             return sub.EventScript_SubCall(op,args);
         int pos = pc * 8;
         int slam = pos + (pc == 1524 ? 6 : 7) * 8;
-        if (script[pos+8] != 33 || script[pos+9] != 11 || script[pos+10] != 134 ||
-            script[pos+16] != 33 || script[pos+17] != 12 || script[pos+18] != 134 ||
-            script[slam] != 14 || script[slam+1] != 66 || script[slam+2] != 1)
+        bool slide = op == 14 && args[0] == 302 &&
+            (pc == 1524 || pc == (script.Length == 65984 ? 8193 : 8189)) &&
+            script[pos+8] == 33 && script[pos+9] == 11 && script[pos+10] == 134 &&
+            script[pos+16] == 33 && script[pos+17] == 12 && script[pos+18] == 134 &&
+            script[slam] == 14 && script[slam+1] == 66 && script[slam+2] == 1;
+        // Yui's quake starts immediately after vibration and ends before it stops.
+        int stop = pos + (pc == 1568 ? 18 : 14) * 8;
+        bool quake = op == 15 && args[0] == 307 &&
+            (pc == 1568 || pc == (script.Length == 65984 ? 8228 : 8224)) &&
+            script[pos-8] == 39 && script[pos-7] == 1 &&
+            script[stop] == 15 && script[stop+1] == 51 && script[stop+2] == 1 &&
+            script[stop+3] == 0 && script[stop+8] == 39 && script[stop+9] == 0;
+        if (!slide && !quake)
             return sub.EventScript_SubCall(op,args);
 
-        // PlayOneShot consumes the scale synchronously. Restore the original
-        // value even if the event is skipped or the audio call fails.
-        var clip = GlobalVariable.m_SoundPlayerCTRL.seData[302];
+        // Both PlayOneShot and the environmental mixer read the scale at start.
+        // Restore the original value even if the event is skipped or fails.
+        var clip = GlobalVariable.m_SoundPlayerCTRL.seData[args[0]];
         float previous = clip.volume;
         try {
             clip.volume = 0.75f;
