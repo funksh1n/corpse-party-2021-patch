@@ -184,3 +184,6 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "Same as the earthquake being very quiet not too long afterwards."
 (boosted earthquake sound **SE307 - COP-SE007** from **0.05** to **0.75**)
+
+* PATCHED "When Yoshiki picks up Kai Shimada's name tag in Chapter 2, Kai's voiceline cannot be heard, even though the backlog shows that it's supposed to have audio. This line worked correctly in the 3DS version."
+(**KTM_0000** is missing from the game's registered audio resources, so extracted line from 3ds audio) ... (i'm not sure which one is kai shimada is, but the bones at the very bottom of the group of bones yielded silence, so i assume this is it)
