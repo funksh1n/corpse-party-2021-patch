@@ -178,3 +178,6 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED menu music cutting off as it looped if chapter 4 was completed
 (added like a 16th note to **CORP-PC-OP95**)
+
+* PATCHED "After Yui reads the Heavenly Post at the beginning of Chapter 2, the door slam sound seems to be extremely quiet, to the point of being nearly inaudible."
+(boosted sliding door sound from **0.05** to **0.75** at position **1524**)
