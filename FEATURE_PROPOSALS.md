@@ -7,3 +7,4 @@
 - playing the opening movie automatically after logos (currently it only does so after 30 seconds of inactivity in the main menu)
 - restoring the opening movie's original audio, because it seems to be a different take of Shangri La?
 - restoring one of the previous version's wrong end screens
+- move dialogue box down slightly since fullscreen border was removed but that's stayed in place? or is it fine as-is?
