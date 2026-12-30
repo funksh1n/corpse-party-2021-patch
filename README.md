@@ -187,3 +187,6 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "When Yoshiki picks up Kai Shimada's name tag in Chapter 2, Kai's voiceline cannot be heard, even though the backlog shows that it's supposed to have audio. This line worked correctly in the 3DS version."
 (**KTM_0000** is missing from the game's registered audio resources, so extracted line from 3ds audio) ... (i'm not sure which one is kai shimada is, but the bones at the very bottom of the group of bones yielded silence, so i assume this is it)
+
+* PATCHED "examining the door to the basement shows a lowercase B in the description. and the principals name is spelled as "Yanagibori" instead of "Yanagihori", and Heavenly Host is written as "Tenjin", which isn't consistent with other descriptions."
+(corrected capitalization, principal's name, and english translation of "tenjin" to "heavenly host")
