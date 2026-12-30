@@ -168,7 +168,13 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 (same as previous, but added blood splattering sound **02 - SE208 - COP-SE_k116_chisibuki**)
 
 * PATCHED no strings music playing after children's laughter and before the wrong end screen in Wrong End 1
-(restored **CORP-PC-016** after the blood drops)  
+(restored **CORP-PC-016** after the blood drops)
+
 **I HAVEN'T TESTED EVERY POSSIBLE ENDING! so it's possible this track is supposed to play elsewhere too. if it is, gimme a holler!**
 
 * CREATED chapter 1 patch v1.0.0. successfully tested locally, unsure how nicely it'll play with other machines, but it *should* work
+
+###### 2026/12/29
+
+* PATCHED menu music cutting off as it looped if chapter 4 was completed
+(added like a 16th note to **CORP-PC-OP95**)
