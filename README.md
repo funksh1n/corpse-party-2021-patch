@@ -110,12 +110,12 @@ launch option <code>-devquickstart</code> skips logos & title, goes straight to 
 <code>shift</code> run  
 
 * saving is buggy, sometimes loads on start all wonky but f6 seems to fix it.  
-wanted to do more but putting this on hold for now, since regarding the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are  
+wanted to do more but putting this on hold for now, since regarding the very first bug in the list (only naomi's line being heard when everyone's supposed to be saying は～い) codex can't bloody figure out how to play other people's lines while actually knowing what they are 
 (first it didn't work, then it played a bunch of random lines, then tried parsing/enumerating which were what, then gave up)  
 
 * edit: after giving up i came back and extracted all the lines and found which ones were supposed to go to that line, so that works now. currently figuring out why earthquake sounds cut short  
 
-* PATCHED "In the intro, when "All Present" respond to Yui, you can only hear Naomi's line."  
+* PATCHED "In the intro, when "All Present" respond to Yui, you can only hear Naomi's line." 
 (added lines **AYU_0066**, **MAY_0020**, **SAT_0034**, **SEI_0015**, **YOS_0013**, and **YUK_0012**. morishige doesn't seem to have a は～い line, and naomi's was already playing as **NAO_0022**. yui doesn't have this line, so not included)  
 
 (it's worth noting from this point forward that part of what i'm doing is going through the files to see which line is supposed to play when, and comparing it against a 3ds playthrough. since it's a final recording i can't parse individual voices, so it's possible i make mistakes and put the wrong scream somewhere, but i think i'm right for now)
@@ -124,50 +124,50 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * fixed saving, now it doesn't continue playing previous music, stops screen shaking, and loads map correctly upon -devquickstart  
 
-* PATCHED "During the earthquake, the sound of the floor breaking open cuts itself short."  
+* PATCHED "During the earthquake, the sound of the floor breaking open cuts itself short." 
 (retained sound effects **306** and **429** in the audio cache so Unity wouldn't unload them mid-playback during classroom map transitions)
 
-* PATCHED "in the beginning when everyone screams after the floor breaks open, only Satoshi's voice can be heard"  
+* PATCHED "in the beginning when everyone screams after the floor breaks open, only Satoshi's voice can be heard" 
 (added lines **MOR_0008**, **NAO_0027**, **AYU_0070**, **MAY_0023**, **SEI_0018**, **YOS_0016**, **YUI_0024**. **YUK_0015** was originally included, but i'm not actually sure this line was used in the final 3ds port, b/c at least including it here, it goes on noticeably longer than the rest)
 
-* PATCHED "When they encounter the first corpse, Seiko's scream is cut off before it finishes."  
+* PATCHED "When they encounter the first corpse, Seiko's scream is cut off before it finishes." 
 (moved seiko's scream to a separate audio source that wouldn't be cut off by naomi's next line)  
 
 ###### 2026/12/25
 
-* PATCHED "The same issue occurs when "The Girls" scream, you can only hear Naomi."  
+* PATCHED "The same issue occurs when "The Girls" scream, you can only hear Naomi." 
 (added lines **AYU_0018**, **MAY_0000**, **SEI_0000** to already-existing **NAO_0000**)
 
 * fixed a saving bug where previous character portrait would remain on-screen and the savepoint one wouldn't load
 
-* PATCHED "when "All Present" [ayumi & mayu & naomi & seiko] gasp when they hear the door knocking, you only hear a single character."
+* PATCHED "when "All Present" [ayumi & mayu & naomi & seiko] gasp when they hear the door knocking, you only hear a single character." 
 (removed **MAY_0003**, added **MAY_0003__9165** (mayu & ayumi), **SEI_0002**, **NAO_0004**. i tried using mayu's original line with **AYU_0023** but it sounded off, so opted for this)
 
-* PATCHED "Seiko attempting to pry open the window in the first room is missing its creaking sounds."
+* PATCHED "Seiko attempting to pry open the window in the first room is missing its creaking sounds." 
 (layered **SEI_0025** (seiko grunting), **SE040** (creaking), and subtracted sounds from 3ds final recording to reshape into a rising swish-like movement)
 
 
-* PATCHED "When Seiko attempts to say Naomi's name when hanging from the noose, a creaking rope SFX is missing."
+* PATCHED "When Seiko attempts to say Naomi's name when hanging from the noose, a creaking rope SFX is missing." 
 (**SEI_0253** now plays along with **SE040 - COP-SE_k014_rope_kisimi_Long_02**)
 
-* PATCHED "Naomi's shrieks when getting hit more than once by the ghost in the Infirmary are missing."
+* PATCHED "Naomi's shrieks when getting hit more than once by the ghost in the Infirmary are missing." 
 (**NAO_0252** is silent (or nearly, boosting didn't help), so subtracted from psp final recording ghost's "impact" sound and background infirmary music to isolate naomi's eek)
 
-* PATCHED "Naomi grabbing the bucket full of maggots is missing sound when she tips them all out."  
+* PATCHED "Naomi grabbing the bucket full of maggots is missing sound when she tips them all out." 
 (**SE062 - cop-se_k025** now plays alongside **NAO_0353**)
 
 ###### 2026/12/27
 
-* PATCHED "During Wrong End 1, the sound of the scissors clanging against teeth is absent when Naomi's line says "*chortle* *choke*", though the snipping sound works just fine."  
+* PATCHED "During Wrong End 1, the sound of the scissors clanging against teeth is absent when Naomi's line says "*chortle* *choke*", though the snipping sound works just fine." 
 (tried isolating that sound from the psp recording (subtracting naomi's line and the background music) and cleaning it up, layered pc's naomi line and bgm over it)
 
-* PATCHED "In addition, another scissor noise is missing during "*gasp* *gurgle*"."  
+* PATCHED "In addition, another scissor noise is missing during "*gasp* *gurgle*"." 
 (same as previous)
 
-* PATCHED "Finally, various sounds are missing when she removes her own tongue."
+* PATCHED "Finally, various sounds are missing when she removes her own tongue." 
 (same as previous, but added blood splattering sound **02 - SE208 - COP-SE_k116_chisibuki**)
 
-* PATCHED no strings music playing after children's laughter and before the wrong end screen in Wrong End 1
+* PATCHED no strings music playing after children's laughter and before the wrong end screen in Wrong End 1 
 (restored **CORP-PC-016** after the blood drops)
 
 **I HAVEN'T TESTED EVERY POSSIBLE ENDING! so it's possible this track is supposed to play elsewhere too. if it is, gimme a holler!**
@@ -176,16 +176,16 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 ###### 2026/12/29
 
-* PATCHED menu music cutting off as it looped (if chapter 4 was completed)
+* PATCHED menu music cutting off as it looped (if chapter 4 was completed) 
 (added like a 16th note to **CORP-PC-OP95**)
 
-* PATCHED "After Yui reads the Heavenly Post at the beginning of Chapter 2, the door slam sound seems to be extremely quiet, to the point of being nearly inaudible."
+* PATCHED "After Yui reads the Heavenly Post at the beginning of Chapter 2, the door slam sound seems to be extremely quiet, to the point of being nearly inaudible." 
 (boosted sliding door sound from **0.05** to **0.75** at position **1524**)
 
-* PATCHED "Same as the earthquake being very quiet not too long afterwards."
+* PATCHED "Same as the earthquake being very quiet not too long afterwards." 
 (boosted earthquake sound **SE307 - COP-SE007** from **0.05** to **0.75**)
 
-* PATCHED "When Yoshiki picks up Kai Shimada's name tag in Chapter 2, Kai's voiceline cannot be heard, even though the backlog shows that it's supposed to have audio. This line worked correctly in the 3DS version."
+* PATCHED "When Yoshiki picks up Kai Shimada's name tag in Chapter 2, Kai's voiceline cannot be heard, even though the backlog shows that it's supposed to have audio. This line worked correctly in the 3DS version." 
 (**KTM_0000** is missing from the game's registered audio resources, so extracted line from 3ds audio) ... (i'm not sure which one is kai shimada is, but the bones at the very bottom of the group of bones yielded silence, so i assume this is it)
 
 * PATCHED "examining the door to the basement shows a lowercase B in the description. and the principals name is spelled as "Yanagibori" instead of "Yanagihori", and Heavenly Host is written as "Tenjin", which isn't consistent with other descriptions."
