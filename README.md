@@ -9,7 +9,7 @@ An unofficial patch for the Steam version of Corpse Party (2021), restoring miss
 **Current progress:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;☒&nbsp;&nbsp;Chapter 1  
-&nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 2  
+&nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 2  (work in progress)
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 3  
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 4  
 &nbsp;&nbsp;&nbsp;&nbsp;☐&nbsp;&nbsp;Chapter 5
