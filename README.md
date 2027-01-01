@@ -185,3 +185,7 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 ###### 2026/12/31
 
 * PATCHED "During Wrong End 1, the sounds of gravel being dumped on Yoshiki do not play correctly during his dialogue." (added gravel sounds appropriately to dialogue timing, boosted background ambience during this scene b/c it was quiet)
+
+###### 2027/01/01
+
+* PATCHED "When Naomi is squishing Seiko's face at the very beginning after Yuka shows up, Seiko's groaning actually cuts off as Yui says "All right, everybody! It's past seven...>" (seiko's 4-second groan **SEI_0005** now plays independently of yui's dialogue, allowing it to finish naturally without changing the scene's timing)
