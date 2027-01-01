@@ -7,10 +7,10 @@ public static class SeikoScream
 
     public static AudioSource Select(AudioSource dialogue, string name, int chapter)
     {
-        if (chapter != 0 || name != "SEI_0077") return dialogue;
+        if (chapter != 0 || (name != "SEI_0005" && name != "SEI_0077")) return dialogue;
 
         // VOICE_SEND contains just a Transform and AudioSource. Clone its mixer
-        // routing so the scripted voice stop can leave the scream playing.
+        // routing so the scripted voice stop can leave either clip playing.
         if (scream == null)
         {
             scream = Object.Instantiate<AudioSource>(dialogue);
