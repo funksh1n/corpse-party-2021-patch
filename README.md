@@ -198,4 +198,4 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "During Wrong End 2, some of Yoshiki's gurgling lines at the end are missing some sort of gurgling blood SFX" (boosted **SE348** original pouring sound from **0.05** to **0.75**, isolated 3ds sounds and laid over following line)
 
-* PATCHED "
+* BOOSTED bathroom ambience in CH2 when the door opens before yoshiki starts saying "お、おい…" to match 3ds levels
