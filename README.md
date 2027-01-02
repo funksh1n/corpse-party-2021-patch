@@ -190,7 +190,7 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "When Naomi is squishing Seiko's face at the very beginning after Yuka shows up, Seiko's groaning actually cuts off as Yui says "All right, everybody! It's past seven...>" (seiko's 4-second groan **SEI_0005** now plays independently of yui's dialogue, allowing it to finish naturally without changing the scene's timing)
 
-* PATCHED a CH2 bug in alternate English (en2), Japanese and Korean script where **YOS_0139** was already playing ayumi's scream before **AYU_0148** cut it off (prevents duplicate playback while preserving original interruption timing)
+* PATCHED "When she sees the darkened stain in the lavatories, Ayumi's scream has odd behaviour, similar to Yoshiki's line restarting itself in Chapter 4 when she blows her nose on his shirt." (**YOS_0139** was already playing ayumi's scream before **AYU_0148** cut it off, prevents duplicate playback while preserving original interruption timing) **I'M NOT ON CHAPTER 4 YET SO I HAVEN'T LOOKED AT THE PART WHERE SHE BLOWS HER NOSE ON HIS SHIRT**
 
 * PATCHED a custom savepoint bug w/ music timing (new tracks start from the beginning while checkpoint restoration preserves saved playback position)
 
