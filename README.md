@@ -190,10 +190,12 @@ wanted to do more but putting this on hold for now, since regarding the very fir
 
 * PATCHED "When Naomi is squishing Seiko's face at the very beginning after Yuka shows up, Seiko's groaning actually cuts off as Yui says "All right, everybody! It's past seven...>" (seiko's 4-second groan **SEI_0005** now plays independently of yui's dialogue, allowing it to finish naturally without changing the scene's timing)
 
-* PATCHED "When she sees the darkened stain in the lavatories, Ayumi's scream has odd behaviour, similar to Yoshiki's line restarting itself in Chapter 4 when she blows her nose on his shirt." (**YOS_0139** was already playing ayumi's scream before **AYU_0148** cut it off, prevents duplicate playback while preserving original interruption timing) **I'M NOT ON CHAPTER 4 YET SO I HAVEN'T LOOKED AT THE PART WHERE SHE BLOWS HER NOSE ON HIS SHIRT**
+* PATCHED "When she sees the darkened stain in the lavatories, Ayumi's scream has odd behaviour, similar to Yoshiki's line restarting itself in Chapter 4 when she blows her nose on his shirt." (**YOS_0139** was already playing ayumi's scream before **AYU_0148** cut it off, synced textbox and red flashing to combined audio) **I'M NOT ON CHAPTER 4 YET SO I HAVEN'T LOOKED AT THE PART WHERE SHE BLOWS HER NOSE ON HIS SHIRT**
 
 * PATCHED a custom savepoint bug w/ music timing (new tracks start from the beginning while checkpoint restoration preserves saved playback position)
-
+...
 * PATCHED a bug where yoshiki's sprite would disappear as it started running to ayumi's body (forces walking sprite to reload during transition before he kneels)
 
 * PATCHED "During Wrong End 2, some of Yoshiki's gurgling lines at the end are missing some sort of gurgling blood SFX" (boosted **SE348** original pouring sound from **0.05** to **0.75**, isolated 3ds sounds and laid over following line)
+
+* PATCHED "
